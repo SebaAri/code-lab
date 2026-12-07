@@ -13,7 +13,7 @@ code-lab/
 │   │   ├───EjerciciosSQL
 │   │   └───EjerciciosSQL1
 │   └───PostgreSQL
-───Data-Science
+├───Data-Science
 │   └───Webscraping
 ├───Desarrollo-Web
 │   ├───HTML5-CSS3-JAVASCRIPT
@@ -32,7 +32,7 @@ code-lab/
     ├───C#
     ├───JAVA
     │   ├───PeluqueriaCanina
-    │   ───SorteoSupermercado
+    │   └───SorteoSupermercado
     ├───PSEINT
     ├───PYTHON
     └───VBA
