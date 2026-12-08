@@ -229,7 +229,7 @@ curl -X DELETE http://localhost:8080/api/herramientas/1
 ```bash
 # 1. Clonar el repositorio
 git clone https://github.com/SebaAri/code-lab.git
-cd code-lab/Desarrollo-Web/Spring-Boot-Thymeleaf
+cd code-lab/Desarrollo-Web/SPRING-BOOT-THYMELEAF
 
 # 2. Ingresar al proyecto
 cd ferreteria-api
