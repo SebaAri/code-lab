@@ -42,8 +42,8 @@ El proyecto fue diseñado con una arquitectura en capas y respuestas en formato 
 
 | Tecnología | Uso |
 |---|---|
-| Java 17 | Lenguaje base |
-| Spring Boot 3.x | Framework principal |
+| Java 27 | Lenguaje base |
+| Spring Boot 4.2.0x | Framework principal |
 | Spring Web (MVC) | Exposición de endpoints REST |
 | Spring Data JPA | Persistencia y acceso a datos |
 | Hibernate | ORM |
