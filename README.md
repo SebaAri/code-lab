@@ -25,7 +25,7 @@ code-lab/
 │   ├───JAVA-WEB-JSP-JPA
 │   │   └───consultorioOdontologico
 │   └───SPRING-BOOT-THYMELEAF
-│       └───ferreteria
+│       └───gestion_ferreteria
 ├───English
 │   ├───Basic-English-A1
 │   ├───English-A2
