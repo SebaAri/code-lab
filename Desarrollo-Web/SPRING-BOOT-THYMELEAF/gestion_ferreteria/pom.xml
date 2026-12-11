@@ -11,7 +11,7 @@
 	<groupId>com.ariel</groupId>
 	<artifactId>ferreteria</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name>ferreteria</name>
+	<name>gestion_ferreteria</name>
 	<description/>
 	<url/>
 	<licenses>
