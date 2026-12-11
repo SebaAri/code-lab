@@ -69,10 +69,10 @@ El proyecto sigue el patrón de **arquitectura en capas**, separando responsabil
 ### Estructura de carpetas
 
 ```
-ferreteria-api/
+gestion_ferreteria/
 ├── src/
 │   ├── main/
-│   │   ├── java/com/<usuario>/ferreteria/
+│   │   ├── java/com/ariel/ferreteria/
 │   │   │   ├── FerreteriaApplication.java
 │   │   │   ├── controller/
 │   │   │   │   └── HerramientaController.java      # API REST

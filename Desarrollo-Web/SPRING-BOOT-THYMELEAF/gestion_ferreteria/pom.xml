@@ -9,7 +9,7 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.ariel</groupId>
-	<artifactId>ferreteria</artifactId>
+	<artifactId>gestion_ferreteria</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>gestion_ferreteria</name>
 	<description/>
