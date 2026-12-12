@@ -1,3 +1,54 @@
+## 🏗️ Arquitectura del proyecto
+
+Este proyecto convive con **dos formas de exponer los datos**:
+
+| Capa | Tecnología | Estado |
+|---|---|---|
+| API REST | Spring Boot + `@RestController` | ⚠️ Comentada temporalmente |
+| Interfaz Web | Spring Boot + Thymeleaf | ✅ Activa |
+
+⚠️ Nota sobre @RestController
+Los controladores REST (anotados con @RestController en el paquete com.ariel.ferreteria.controller) se encuentran comentados en esta versión del proyecto.
+Motivo: Al tener ambos tipos de controladores activos simultáneamente, se generaban conflictos de mapeo de rutas (por ejemplo, dos controladores respondiendo a /procesar o /), lo que provocaba errores 405 Method Not Allowed y 500 Internal Server Error.
+Solución aplicada: Se creó un controlador web independiente (HerramientaWebController en el paquete com.ariel.ferreteria.web) que maneja exclusivamente las vistas Thymeleaf, y se desactivaron temporalmente los controladores REST para evitar colisiones.
+
+🔄 Cómo reactivar la API REST
+Si querés volver a usar la API REST:
+Descomentá las anotaciones @RestController en los controladores del paquete com.ariel.ferreteria.controller
+Asegurate de que no haya rutas duplicadas entre los controladores REST y los del paquete .web
+Opcionalmente, podés prefijar las rutas REST con /api:
+
+   @RestController
+   @RequestMapping("/api/herramientas")  // ← prefijo para evitar conflictos
+   public class HerramientaController {
+       // ...
+   }
+
+📦 Base de datos compartida
+Ambas capas (REST y Web) comparten la misma base de datos (ferreteria_db) y las mismas entidades JPA. Los datos persisten independientemente de cuál capa se use para acceder a ellos.
+
+💡 Consejo adicional
+Si en el futuro querés que convivan sin comentar nada, la mejor práctica es:
+
+// Controlador REST
+@RestController
+@RequestMapping("/api")  // ← todas las rutas REST empiezan con /api
+public class HerramientaRestController {
+    @GetMapping("/herramientas")
+    public List<Herramienta> listar() { ... }
+}
+
+// Controlador Web
+@Controller
+public class HerramientaWebController {
+    @GetMapping("/")
+    public String formulario() { ... }
+}
+
+Así las rutas quedan claramente separadas:
+http://localhost:8080/api/herramientas → API REST (JSON)
+http://localhost:8080/ → Interfaz web (HTML)
+
 # 🔧 Ferretería API — Gestión de Herramientas y Productos
 
 API REST desarrollada con **Spring Boot** para administrar el catálogo de herramientas y productos de una ferretería. Permite realizar el **CRUD completo** (crear, listar, consultar, modificar y eliminar) sobre una base de datos relacional mediante **Spring Data JPA**.
