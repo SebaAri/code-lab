@@ -1,12 +1,53 @@
 <!DOCTYPE html>
-
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario de herramientas</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="form-card">
+            <div class="form-header">
+                <div class="icon">🔧</div>
+                <h2>Ingreso de Datos</h2>
+                <p>Complete el formulario para registrar una nueva herramienta</p>
+            </div>
+            <form th:action="@{/procesar}" th:object="${herramienta}" method="post">
+                <div class="campo">
+                    <label for="nombre">Nombre:</label>
+                    <input type="text" id="nombre" name="nombre" th:field="*{nombre}" required placeholder="Ej: Taladro percutor">
+                </div>
+                <div class="campo">
+                    <label for="marca">Marca:</label>
+                    <input type="text" id="marca" name="marca" th:field="*{marca}" required placeholder="Ej: Bosch">
+                </div>
+                <div class="campo">
+                    <label for="categoria">Categoría:</label>
+                    <input type="text" id="categoria" name="categoria" th:field="*{categoria}" required placeholder="Ej: Eléctrica">
+                </div>
+                <div class="campo-row">
+                    <div class="campo">
+                        <label for="precio">Precio:</label>
+                        <input type="number" id="precio" name="precio" th:field="*{precio}" required placeholder="0.00" step="0.01">
+                    </div>
+                    <div class="campo">
+                        <label for="cantidadDisponibleStock">Stock:</label>
+                        <input type="number" id="cantidadDisponibleStock" name="cantidadDisponibleStock" th:field="*{cantidadDisponibleStock}" required placeholder="0">
+                    </div>
+                </div>
+                <div class="campo">
+                    <label for="descripcion">Descripción:</label>
+                    <input type="text" id="descripcion" name="descripcion" th:field="*{descripcion}" required placeholder="Breve descripción del producto">
+                </div>
+                <button type="submit" class="btn-enviar">
+                    <span>Enviar</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+            </form>
+        </div>
+    </div>
+</body>
 </html>
