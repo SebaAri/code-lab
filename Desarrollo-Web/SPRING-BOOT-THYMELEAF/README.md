@@ -1,59 +1,8 @@
-## 🏗️ Arquitectura del proyecto
-
-Este proyecto convive con **dos formas de exponer los datos**:
-
-| Capa | Tecnología | Estado |
-|---|---|---|
-| API REST | Spring Boot + `@RestController` | ⚠️ Comentada temporalmente |
-| Interfaz Web | Spring Boot + Thymeleaf | ✅ Activa |
-
-⚠️ Nota sobre @RestController
-Los controladores REST (anotados con @RestController en el paquete com.ariel.ferreteria.controller) se encuentran comentados en esta versión del proyecto.
-Motivo: Al tener ambos tipos de controladores activos simultáneamente, se generaban conflictos de mapeo de rutas (por ejemplo, dos controladores respondiendo a /procesar o /), lo que provocaba errores 405 Method Not Allowed y 500 Internal Server Error.
-Solución aplicada: Se creó un controlador web independiente (HerramientaWebController en el paquete com.ariel.ferreteria.web) que maneja exclusivamente las vistas Thymeleaf, y se desactivaron temporalmente los controladores REST para evitar colisiones.
-
-🔄 Cómo reactivar la API REST
-Si querés volver a usar la API REST:
-Descomentá las anotaciones @RestController en los controladores del paquete com.ariel.ferreteria.controller
-Asegurate de que no haya rutas duplicadas entre los controladores REST y los del paquete .web
-Opcionalmente, podés prefijar las rutas REST con /api:
-
-   @RestController
-   @RequestMapping("/api/herramientas")  // ← prefijo para evitar conflictos
-   public class HerramientaController {
-       // ...
-   }
-
-📦 Base de datos compartida
-Ambas capas (REST y Web) comparten la misma base de datos (ferreteria_db) y las mismas entidades JPA. Los datos persisten independientemente de cuál capa se use para acceder a ellos.
-
-💡 Consejo adicional
-Si en el futuro querés que convivan sin comentar nada, la mejor práctica es:
-
-// Controlador REST
-@RestController
-@RequestMapping("/api")  // ← todas las rutas REST empiezan con /api
-public class HerramientaRestController {
-    @GetMapping("/herramientas")
-    public List<Herramienta> listar() { ... }
-}
-
-// Controlador Web
-@Controller
-public class HerramientaWebController {
-    @GetMapping("/")
-    public String formulario() { ... }
-}
-
-Así las rutas quedan claramente separadas:
-http://localhost:8080/api/herramientas → API REST (JSON)
-http://localhost:8080/ → Interfaz web (HTML)
-
 # 🔧 Ferretería API — Gestión de Herramientas y Productos
 
 API REST desarrollada con **Spring Boot** para administrar el catálogo de herramientas y productos de una ferretería. Permite realizar el **CRUD completo** (crear, listar, consultar, modificar y eliminar) sobre una base de datos relacional mediante **Spring Data JPA**.
 
-El proyecto fue diseñado con una arquitectura en capas y respuestas en formato JSON, de modo que pueda ser consumido por cualquier cliente HTTP o por un **frontend independiente** en una etapa posterior del desarrollo.
+El proyecto fue diseñado con una arquitectura en capas y respuestas en formato JSON, de modo que pueda ser consumido por cualquier cliente HTTP o por un **frontend independiente** en una etapa posterior del desarrollo. Además, incluye una **interfaz web con Thymeleaf** para operar desde el navegador.
 
 > 📌 Ejercicio práctico — Prueba Técnica JR · [TodoCode Academy](https://www.todocodeacademy.com)
 
@@ -64,14 +13,17 @@ El proyecto fue diseñado con una arquitectura en capas y respuestas en formato 
 - [Características](#-características)
 - [Tecnologías](#-tecnologías)
 - [Arquitectura del proyecto](#-arquitectura-del-proyecto)
+- [Convivencia API REST y Thymeleaf](#-convivencia-api-rest-y-thymeleaf)
 - [Modelo de datos](#-modelo-de-datos)
 - [Endpoints de la API](#-endpoints-de-la-api)
 - [Instalación y ejecución](#-instalación-y-ejecución)
 - [Configuración de la base de datos](#-configuración-de-la-base-de-datos)
 - [Extra: Interfaz gráfica con Thymeleaf](#-extra-interfaz-gráfica-con-thymeleaf)
 - [Manejo de errores](#-manejo-de-errores)
+- [Utilidades SQL (Auto-increment)](#-utilidades-sql-auto-increment)
 - [Mejoras futuras](#-mejoras-futuras)
 - [Autor](#-autor)
+- [Licencia](#-licencia)
 
 ---
 
@@ -119,7 +71,7 @@ El proyecto sigue el patrón de **arquitectura en capas**, separando responsabil
 
 ### Estructura de carpetas
 
-```
+```text
 gestion_ferreteria/
 ├── src/
 │   ├── main/
@@ -148,6 +100,65 @@ gestion_ferreteria/
 │   └── test/
 ├── pom.xml
 └── README.md
+```
+
+---
+
+## 🔀 Convivencia API REST y Thymeleaf
+
+Este proyecto convive con **dos formas de exponer los datos**:
+
+| Capa | Tecnología | Estado |
+|---|---|---|
+| API REST | Spring Boot + `@RestController` | ⚠️ Comentada temporalmente |
+| Interfaz Web | Spring Boot + Thymeleaf | ✅ Activa |
+
+### ⚠️ Nota sobre `@RestController`
+
+Los controladores REST (anotados con `@RestController` en el paquete `com.ariel.ferreteria.controller`) se encuentran comentados en esta versión del proyecto.
+
+- **Motivo:** Al tener ambos tipos de controladores activos simultáneamente, se generaban conflictos de mapeo de rutas (por ejemplo, dos controladores respondiendo a `/procesar` o `/`), lo que provocaba errores `405 Method Not Allowed` y `500 Internal Server Error`.
+- **Solución aplicada:** Se creó un controlador web independiente (`HerramientaWebController` en el paquete `com.ariel.ferreteria.web`) que maneja exclusivamente las vistas Thymeleaf, y se desactivaron temporalmente los controladores REST para evitar colisiones.
+
+### 🔄 Cómo reactivar la API REST
+
+Si querés volver a usar la API REST:
+
+1. Descomentá las anotaciones `@RestController` en los controladores del paquete `com.ariel.ferreteria.controller`.
+2. Asegurate de que no haya rutas duplicadas entre los controladores REST y los del paquete `.web`.
+3. Opcionalmente, prefijá las rutas REST con `/api`:
+
+```java
+@RestController
+@RequestMapping("/api/herramientas") // ← prefijo para evitar conflictos
+public class HerramientaController {
+    // ...
+}
+```
+
+### 📦 Base de datos compartida
+
+Ambas capas (REST y Web) comparten la misma base de datos (`ferreteria_db`) y las mismas entidades JPA. Los datos persisten independientemente de cuál capa se use para acceder a ellos.
+
+### 💡 Buena práctica para mantener ambas capas activas
+
+Si en el futuro querés que convivan sin comentar código, separá claramente los prefijos de ruta:
+
+```java
+// Controlador REST → http://localhost:8080/api/herramientas
+@RestController
+@RequestMapping("/api")
+public class HerramientaRestController {
+    @GetMapping("/herramientas")
+    public List<Herramienta> listar() { ... }
+}
+
+// Controlador Web → http://localhost:8080/
+@Controller
+public class HerramientaWebController {
+    @GetMapping("/")
+    public String formulario() { ... }
+}
 ```
 
 ---
@@ -199,6 +210,7 @@ gestion_ferreteria/
 ### 1. Crear herramienta — `POST /api/herramientas`
 
 **Request body:**
+
 ```json
 {
   "nombre": "Destornillador Phillips",
@@ -211,6 +223,7 @@ gestion_ferreteria/
 ```
 
 **Response `201 Created`:**
+
 ```json
 {
   "id": 2,
@@ -270,16 +283,16 @@ curl -X DELETE http://localhost:8080/api/herramientas/1
 
 ### Requisitos previos
 
-- JDK 17 o superior
+- JDK 17 o superior (proyecto configurado con Java 27)
 - Maven 3.8+
-- MySQL 8 (opcional, se puede usar H2 en memoria)
+- MySQL 8 (opcional; se puede usar H2 en memoria)
 - Git
 
 ### Pasos
 
 ```bash
 # 1. Clonar el repositorio
-git clone https://github.com/SebaAri/code-lab.git
+git clone [https://github.com/SebaAri/code-lab.git](https://github.com/SebaAri/code-lab.git)
 cd code-lab/Desarrollo-Web/SPRING-BOOT-THYMELEAF
 
 # 2. Ingresar al proyecto
@@ -303,11 +316,13 @@ También podés ejecutarlo desde tu IDE (IntelliJ IDEA / Eclipse / VS Code) corr
 ### Opción A — MySQL
 
 Crear la base de datos:
+
 ```sql
 CREATE DATABASE ferreteria_db;
 ```
 
 `src/main/resources/application.properties`:
+
 ```properties
 spring.application.name=ferreteria-api
 server.port=8080
@@ -355,6 +370,7 @@ Se implementó un frontend sencillo con **Thymeleaf + Bootstrap** que permite op
 | `GET /herramientas/eliminar/{id}` | — | Elimina y redirige al listado |
 
 **Funcionalidades de la interfaz:**
+
 - 📋 Listado de herramientas en tabla con nombre, marca, categoría, precio y stock.
 - ➕ Formulario para registrar nuevas herramientas.
 - ✏️ Edición de registros existentes con los datos precargados.
@@ -387,6 +403,25 @@ Las excepciones se centralizan con `@RestControllerAdvice`, devolviendo siempre 
 
 ---
 
+## 🗄️ Utilidades SQL (Auto-increment)
+
+Si trabajás con MySQL y querés que el próximo ID arranque desde `1`:
+
+```sql
+-- Si la tabla está vacía o solo querés ajustar el próximo valor auto-incremental
+-- (no modifica IDs existentes; si hay un id = 1000, el siguiente será 1001)
+ALTER TABLE herramientas AUTO_INCREMENT = 1;
+
+-- Opción A: borrar todos los registros y reiniciar el auto-increment a 1
+TRUNCATE TABLE herramientas;
+
+-- Opción B: borrar y resetear manualmente
+DELETE FROM herramientas;
+ALTER TABLE herramientas AUTO_INCREMENT = 1;
+```
+
+---
+
 ## 🔮 Mejoras futuras
 
 - [ ] Frontend independiente (React / Angular) consumiendo la API.
@@ -403,7 +438,7 @@ Las excepciones se centralizan con `@RestControllerAdvice`, devolviendo siempre 
 
 ## 👤 Autor
 
-**<Ariel R. Sebastian>**
+**Ariel R. Sebastian**  
 🔗 [GitHub](https://github.com/SebaAri) · [LinkedIn](https://linkedin.com/in/arielrsebas)
 
 Proyecto desarrollado como ejercicio práctico de la prueba técnica JR de **TodoCode Academy**.
