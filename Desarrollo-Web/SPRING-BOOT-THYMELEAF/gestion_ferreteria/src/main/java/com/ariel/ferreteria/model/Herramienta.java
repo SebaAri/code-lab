@@ -17,19 +17,19 @@ public class Herramienta {
     private String marca;
     private String categoria;
     private Double precio;
-    private int cantidadDisponibleStock;
+    private Integer stock;
     private String descripcion;
 
     public Herramienta() {
     }
 
-    public Herramienta(Long id, String nombre, String marca, String categoria, Double precio, int cantidadDisponibleStock, String descripcion) {
+    public Herramienta(Long id, String nombre, String marca, String categoria, Double precio, Integer stock, String descripcion) {
         this.id = id;
         this.nombre = nombre;
         this.marca = marca;
         this.categoria = categoria;
         this.precio = precio;
-        this.cantidadDisponibleStock = cantidadDisponibleStock;
+        this.stock = stock;
         this.descripcion = descripcion;
     }
 
@@ -73,12 +73,12 @@ public class Herramienta {
         this.precio = precio;
     }
 
-    public int getCantidadDisponibleStock() {
-        return cantidadDisponibleStock;
+    public Integer getStock() {
+        return stock;
     }
 
-    public void setCantidadDisponibleStock(int cantidadDisponibleStock) {
-        this.cantidadDisponibleStock = cantidadDisponibleStock;
+    public void setStock(Integer stock) {
+        this.stock = stock;
     }
 
     public String getDescripcion() {
@@ -89,10 +89,6 @@ public class Herramienta {
         this.descripcion = descripcion;
     }
 
-
- 
-    
-    
-    
-    
 }
+
+    

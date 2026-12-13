@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Fragments</title>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header th:fragment="header">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top navbar-ferretech">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
+                <i class="bi bi-tools fs-3 me-2 text-warning"></i>
+                <span class="fw-bold">Ferre<span class="text-warning">Tech</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#navbarFerreteria">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarFerreteria">
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/}">
+                            <i class="bi bi-house-door me-1"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/listar}">
+                            <i class="bi bi-wrench me-1"></i> Herramientas
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" th:href="@{/api/herramientas}" target="_blank">
+                            <i class="bi bi-code-slash me-1"></i> API REST
+                        </a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a th:href="@{/}" class="btn btn-warning btn-sm fw-semibold px-3">
+                        <i class="bi bi-plus-circle me-1"></i> Nueva Herramienta
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<!-- ============ FOOTER ============ -->
+<footer th:fragment="footer" class="footer-ferretech">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <h5 class="text-warning">
+                    <i class="bi bi-tools me-2"></i>FerreTech
+                </h5>
+                <p class="small text-muted mb-0">
+                    Sistema de gestión de inventario para ferretería.
+                    Desarrollado con Spring Boot + Thymeleaf.
+                </p>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6 class="text-warning">Enlaces</h6>
+                <ul class="list-unstyled small">
+                    <li><a th:href="@{/}">Inicio</a></li>
+                    <li><a th:href="@{/listar}">Herramientas</a></li>
+                    <li><a th:href="@{/api/herramientas}">API REST</a></li>
+                </ul>
+            </div>
+         <div class="col-md-4 mb-3">
+    <h6 class="text-warning">Autor</h6>
+    <p class="small text-muted mb-1">
+        <i class="bi bi-person me-1"></i> Ariel Roberto Sebastian
+    </p>
+    <p class="small text-muted mb-1">
+        <i class="bi bi-github me-1"></i>
+        <a href="https://github.com/SebaAri/code-lab/tree/main/Desarrollo-Web/SPRING-BOOT-THYMELEAF" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="text-muted text-decoration-none hover-link">
+            SebaAri
+        </a>
+    </p>
+    <p class="small text-muted mb-1">
+        <i class="bi bi-linkedin me-1"></i>
+        <a href="https://linkedin.com/in/arielrsebas" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="text-muted text-decoration-none hover-link">
+            LinkedIn
+        </a>
+    </p>
+    <p class="small text-muted mb-0">
+        <i class="bi bi-globe me-1"></i>
+        <a href="https://sebaari.github.io" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="text-muted text-decoration-none hover-link">
+            Portafolio
+        </a>
+    </p>
+</div>
+        </div>
+        <hr class="border-secondary my-3">
+        <div class="text-center small text-muted">
+            &copy; 2026 FerreTech — Proyecto académico Spring Boot & Thymeleaf
+        </div>
+    </div>
+</footer>
+
+</body>
+</html>

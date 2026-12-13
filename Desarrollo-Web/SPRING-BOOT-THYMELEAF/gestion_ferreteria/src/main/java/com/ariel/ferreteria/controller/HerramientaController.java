@@ -65,7 +65,7 @@ public class HerramientaController {
         if (nuevaMarca != null) herra.setMarca(nuevaMarca);
         if (nuevaCategoria != null) herra.setCategoria(nuevaCategoria);
         if (nuevoPrecio != null) herra.setPrecio(nuevoPrecio);
-        herra.setCantidadDisponibleStock(nuevaCantidadDisponibleStock);
+        herra.setStock(nuevaCantidadDisponibleStock);
         if (nuevaDescripcion != null) herra.setDescripcion(nuevaDescripcion);
 
         // 3. Guardar los cambios
