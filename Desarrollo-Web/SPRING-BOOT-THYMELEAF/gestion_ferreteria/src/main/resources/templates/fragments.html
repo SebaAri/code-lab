@@ -8,7 +8,7 @@
 
 <!-- ============ HEADER ============ -->
 <header th:fragment="header">
-    <nav class="navbar navbar-expand-lg navbar-dark sticky-top navbar-ferretech">
+   <nav class="navbar navbar-expand-lg navbar-dark sticky-top navbar-ferretech">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" th:href="@{/}">
                 <i class="bi bi-tools fs-3 me-2 text-warning"></i>
@@ -36,10 +36,27 @@
                         </a>
                     </li>
                 </ul>
+                
+                <!-- ✅ SECCIÓN DE USUARIO Y LOGOUT -->
                 <div class="d-flex align-items-center gap-3">
-                    <a th:href="@{/}" class="btn btn-warning btn-sm fw-semibold px-3">
-                        <i class="bi bi-plus-circle me-1"></i> Nueva Herramienta
-                    </a>
+                    
+                    <!-- Si el usuario ESTÁ logueado -->
+                    <div th:if="${session.usuarioLogueado != null}" class="d-flex align-items-center gap-3">
+                        <span class="text-white small d-none d-md-inline">
+                            <i class="bi bi-person-circle me-1"></i> 
+                            Hola, <span th:text="${session.usuarioLogueado}" class="fw-bold text-warning">Usuario</span>
+                        </span>
+                        <a th:href="@{/logout}" class="btn btn-outline-warning btn-sm fw-semibold px-3">
+                            <i class="bi bi-box-arrow-right me-1"></i> Salir
+                        </a>
+                    </div>
+                    
+                    <!-- Si el usuario NO está logueado -->
+                    <div th:if="${session.usuarioLogueado == null}">
+                        <a th:href="@{/login}" class="btn btn-warning btn-sm fw-semibold px-3">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Ingresar
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
@@ -56,54 +73,52 @@
                 </h5>
                 <p class="small text-muted mb-0">
                     Sistema de gestión de inventario para ferretería.
-                    Desarrollado con Spring Boot + Thymeleaf.
+                    Desarrollado con Spring Boot, Thymeleaf y API REST.
                 </p>
             </div>
             <div class="col-md-4 mb-3">
-                <h6 class="text-warning">Enlaces</h6>
+                <h6 class="text-warning">Enlaces rápidos</h6>
                 <ul class="list-unstyled small">
-                    <li><a th:href="@{/}">Inicio</a></li>
-                    <li><a th:href="@{/listar}">Herramientas</a></li>
-                    <li><a th:href="@{/api/herramientas}">API REST</a></li>
+                    <li class="mb-1">
+                        <a th:href="@{/}">
+                            <i class="bi bi-chevron-right me-1"></i> Inicio
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a th:href="@{/listar}">
+                            <i class="bi bi-chevron-right me-1"></i> Herramientas
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a th:href="@{/api/herramientas}" target="_blank">
+                            <i class="bi bi-chevron-right me-1"></i> API REST
+                        </a>
+                    </li>
+                    <li class="mb-1">
+                        <a th:href="@{/login}">
+                            <i class="bi bi-chevron-right me-1"></i> Iniciar Sesión
+                        </a>
+                    </li>
                 </ul>
             </div>
-         <div class="col-md-4 mb-3">
-    <h6 class="text-warning">Autor</h6>
-    <p class="small text-muted mb-1">
-        <i class="bi bi-person me-1"></i> Ariel Roberto Sebastian
-    </p>
-    <p class="small text-muted mb-1">
-        <i class="bi bi-github me-1"></i>
-        <a href="https://github.com/SebaAri/code-lab/tree/main/Desarrollo-Web/SPRING-BOOT-THYMELEAF" 
-           target="_blank" 
-           rel="noopener noreferrer"
-           class="text-muted text-decoration-none hover-link">
-            SebaAri
-        </a>
-    </p>
-    <p class="small text-muted mb-1">
-        <i class="bi bi-linkedin me-1"></i>
-        <a href="https://linkedin.com/in/arielrsebas" 
-           target="_blank" 
-           rel="noopener noreferrer"
-           class="text-muted text-decoration-none hover-link">
-            LinkedIn
-        </a>
-    </p>
-    <p class="small text-muted mb-0">
-        <i class="bi bi-globe me-1"></i>
-        <a href="https://sebaari.github.io" 
-           target="_blank" 
-           rel="noopener noreferrer"
-           class="text-muted text-decoration-none hover-link">
-            Portafolio
-        </a>
-    </p>
-</div>
+            <div class="col-md-4 mb-3">
+                <h6 class="text-warning">Autor</h6>
+                <p class="small text-muted mb-1">
+                    <i class="bi bi-person-fill me-1"></i> Ariel Roberto Sebastian
+                </p>
+                <p class="small text-muted mb-1">
+                    <i class="bi bi-github me-1"></i>
+                    <a href="https://github.com/SebaAri/code-lab/tree/main/Desarrollo-Web/SPRING-BOOT-THYMELEAF/gestion_ferreteria" 
+                       target="_blank" 
+                       rel="noopener noreferrer">
+                        SebaAri
+                    </a>
+                </p>
+            </div>
         </div>
         <hr class="border-secondary my-3">
         <div class="text-center small text-muted">
-            &copy; 2026 FerreTech — Proyecto académico Spring Boot & Thymeleaf
+            &copy; 2026 FerreTech — Proyecto académico
         </div>
     </div>
 </footer>
