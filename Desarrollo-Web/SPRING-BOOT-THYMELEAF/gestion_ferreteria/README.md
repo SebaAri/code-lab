@@ -41,7 +41,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/FerreTech-Alta.png" alt="Formulario de Alta" width=auto><br>
+  <img src="docs/screenshots/FerreTech-Alta.png" alt="Formulario de Alta" width="800"><br>
   <em>Formulario para registrar nuevas herramientas</em>
 </p>
 
