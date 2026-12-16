@@ -26,22 +26,22 @@
 ## 📸 Capturas de Pantalla
 
 <p align="center">
-  <img src="docs/screenshots/login.png" alt="Pantalla de Login" width="800"><br>
+  <img src="docs/screenshots/FerreTech-Login.png" alt="Pantalla de Login" width="800"><br>
   <em>Pantalla de inicio de sesión con autenticación por sesiones HTTP</em>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/dashboard.png" alt="Dashboard de Bienvenida" width="800"><br>
+  <img src="docs/screenshots/FerreTech-Bienvenida.png" alt="Dashboard de Bienvenida" width="800"><br>
   <em>Panel de bienvenida con accesos rápidos al sistema</em>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/listado.png" alt="Listado de Herramientas" width="800"><br>
+  <img src="docs/screenshots/Ferretech-Listado.png" alt="Listado de Herramientas" width="800"><br>
   <em>Listado de herramientas con alertas de stock y estadísticas</em>
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/formulario.png" alt="Formulario de Alta" width="800"><br>
+  <img src="docs/screenshots/FerreTech-Alta.png" alt="Formulario de Alta" width="800"><br>
   <em>Formulario para registrar nuevas herramientas</em>
 </p>
 
