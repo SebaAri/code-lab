@@ -36,7 +36,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/Ferretech-Listado.png" alt="Listado de Herramientas" width="800"><br>
+  <img src="docs/screenshots/FerreTech-Listado.png" alt="Listado de Herramientas" width="800"><br>
   <em>Listado de herramientas con alertas de stock y estadísticas</em>
 </p>
 
