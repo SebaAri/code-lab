@@ -1,0 +1,14 @@
+$kind: http-request
+url: http://localhost:8080/api/herramientas/2
+method: PUT
+headers:
+  Content-Type: application/json
+queryParams:
+  - key: nombre
+    value: regla
+    disabled: true
+    description: ""
+body:
+  type: json
+  content: '{"id":2,"nombre":"Martillo de uña Pro","marca":"Stanley","categoria":"Golpe","precio":14500,"stock":40,"descripcion":"Martillo de uña versión profesional"}'
+order: 1000

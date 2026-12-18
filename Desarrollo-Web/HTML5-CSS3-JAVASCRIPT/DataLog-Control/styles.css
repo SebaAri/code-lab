@@ -20,6 +20,14 @@ footer {
     margin-bottom: 20px;
 }
 
+.btn.btn-secondary{
+    margin-bottom: 20px;
+}
+
+.btn.btn-danger{
+    margin-bottom: 20px;
+}
+
 .form-control{
     margin-bottom: 20px;
 }
