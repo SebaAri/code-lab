@@ -1,36 +1,49 @@
 /* ============================================
    FERRETECH - Sistema de Gestion de Ferreteria
-   Stylesheet Unificado
+   Stylesheet Unificado (Optimizado)
    ============================================ */
 
 /* ===== 1. VARIABLES GLOBALES ===== */
 :root {
+    /* Colores principales */
     --primary-dark: #1a1a2e;
     --primary-blue: #2B2D42;
     --accent-orange: #FF8C00;
     --accent-orange-hover: #e67e00;
     --accent-yellow: #FFC107;
+
+    /* Neutros */
     --light-bg: #F8F9FA;
     --text-dark: #212529;
     --text-muted: #6c757d;
     --border-color: #e9ecef;
+
+    /* Estados */
     --success: #28a745;
-    --warning: #ffc107;
     --danger: #dc3545;
     --info: #0d6efd;
+
+    /* Sombras */
     --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.04);
     --shadow-md: 0 5px 20px rgba(0, 0, 0, 0.05);
     --shadow-lg: 0 15px 35px rgba(0, 0, 0, 0.1);
     --shadow-xl: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+    /* Radios */
     --radius-sm: 10px;
     --radius-md: 16px;
     --radius-lg: 20px;
     --radius-pill: 50px;
+
+    /* Transiciones */
     --transition-fast: 0.2s ease;
     --transition-base: 0.3s ease;
+
+    /* Scroll para anclas */
+    scroll-padding-top: 80px;
 }
 
-/* ===== 2. RESET COMPLETO ===== */
+/* ===== 2. RESET ===== */
 *,
 *::before,
 *::after {
@@ -51,9 +64,9 @@ body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    line-height: 1.6;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -67,13 +80,16 @@ img {
     display: block;
 }
 
-/* ===== 3. ACCESIBILIDAD: FOCO VISIBLE ===== */
+/* ===== 3. ACCESIBILIDAD ===== */
 :focus-visible {
     outline: 2px solid var(--accent-orange);
     outline-offset: 2px;
 }
 
-/* ===== 4. ANIMACIONES REDUCIDAS (Accesibilidad) ===== */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -85,50 +101,107 @@ img {
     }
 }
 
-/* ===== 5. HEADER / NAVBAR ===== */
-/* ✅ Selector especifico en lugar de !important */
-nav.navbar.navbar-ferretech {
+/* ===== 4. COMPONENTES REUTILIZABLES ===== */
+
+/* Blob decorativo (usado en hero, page-header, welcome) */
+.decorative-blob {
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 140, 0, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* Badge de tecnología */
+.tech-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--light-bg);
+    color: var(--primary-dark);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-pill);
+    font-weight: 500;
+    margin: 0.3rem;
+    border: 2px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.tech-badge:hover {
+    background: #ffffff;
+    border-color: var(--accent-orange);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.15);
+}
+
+.tech-badge i {
+    color: var(--accent-orange);
+}
+
+/* Info box reutilizable */
+.info-box {
+    background: rgba(255, 140, 0, 0.08);
+    border-left: 4px solid var(--accent-orange);
+    padding: 1rem 1.2rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+    color: #555;
+}
+
+.info-box i {
+    color: var(--accent-orange);
+    margin-right: 0.5rem;
+}
+
+/* ===== 5. NAVBAR ===== */
+.navbar-ferretech {
     background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
     box-shadow: var(--shadow-sm);
     padding: 0.8rem 0;
 }
 
-nav.navbar.navbar-ferretech .navbar-brand {
+.navbar-ferretech .navbar-brand {
     font-weight: 700;
     font-size: 1.4rem;
     color: #ffffff;
 }
 
-nav.navbar.navbar-ferretech .navbar-brand .text-warning {
+.navbar-ferretech .navbar-brand .text-warning {
     color: var(--accent-yellow);
 }
 
-nav.navbar.navbar-ferretech .nav-link {
+.navbar-ferretech .nav-link {
     font-weight: 500;
     color: rgba(255, 255, 255, 0.85);
-    transition: var(--transition-base);
-    border-radius: var(--radius-sm);
     padding: 0.5rem 1rem;
     margin: 0 0.2rem;
+    border-radius: var(--radius-sm);
+    transition: var(--transition-base);
 }
 
-nav.navbar.navbar-ferretech .nav-link:hover {
+.navbar-ferretech .nav-link:hover {
     background: rgba(255, 255, 255, 0.1);
     color: #ffffff;
     transform: translateY(-1px);
 }
 
-nav.navbar.navbar-ferretech .nav-link.active {
+.navbar-ferretech .nav-link.active {
     background: rgba(255, 140, 0, 0.2);
     color: var(--accent-orange);
 }
 
-nav.navbar.navbar-ferretech .navbar-toggler {
+.navbar-ferretech .navbar-toggler {
     border: none;
     padding: 0.4rem 0.6rem;
 }
 
-nav.navbar.navbar-ferretech .navbar-toggler:focus {
+.navbar-ferretech .navbar-toggler:focus {
     box-shadow: none;
 }
 
@@ -149,13 +222,13 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
 
 .footer-ferretech p,
 .footer-ferretech li {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.75);
     font-size: 0.9rem;
     margin-bottom: 0.5rem;
 }
 
 .footer-ferretech a {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.75);
     text-decoration: none;
     transition: var(--transition-base);
 }
@@ -170,10 +243,81 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
 }
 
 .footer-ferretech .text-muted {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.55);
 }
 
-/* ===== 7. PAGE HEADER (listar, formulario) ===== */
+/* ===== 7. SECCIONES HERO (reutilizable) ===== */
+.hero-section,
+.welcome-hero {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
+    color: #ffffff;
+    padding: 5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before,
+.welcome-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 140, 0, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero-badge,
+.welcome-badge {
+    display: inline-block;
+    background: rgba(255, 140, 0, 0.15);
+    color: var(--accent-orange);
+    padding: 0.5rem 1.2rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    border: 1px solid rgba(255, 140, 0, 0.3);
+}
+
+.hero-title,
+.welcome-title {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title .highlight,
+.welcome-title .highlight {
+    color: var(--accent-orange);
+}
+
+.hero-subtitle,
+.welcome-subtitle {
+    font-size: 1.1rem;
+    font-weight: 300;
+    opacity: 0.9;
+    margin-bottom: 2.5rem;
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+}
+
+.welcome-subtitle {
+    margin-bottom: 0;
+}
+
+.welcome-icon {
+    font-size: 12rem;
+    color: rgba(255, 140, 0, 0.3);
+}
+
+/* ===== 8. PAGE HEADER ===== */
 .page-header {
     background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
     color: #ffffff;
@@ -208,7 +352,7 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
 }
 
 .breadcrumb-custom {
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.75);
     font-size: 0.9rem;
     position: relative;
     z-index: 2;
@@ -224,63 +368,7 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     color: var(--accent-yellow);
 }
 
-/* ===== 8. HERO SECTION (index.html) ===== */
-.hero-section {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
-    color: #ffffff;
-    padding: 5rem 0;
-    position: relative;
-    overflow: hidden;
-}
-
-.hero-section::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(255, 140, 0, 0.15) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.hero-badge {
-    display: inline-block;
-    background: rgba(255, 140, 0, 0.15);
-    color: var(--accent-orange);
-    padding: 0.5rem 1.2rem;
-    border-radius: var(--radius-pill);
-    font-size: 0.85rem;
-    font-weight: 500;
-    margin-bottom: 1.5rem;
-    border: 1px solid rgba(255, 140, 0, 0.3);
-}
-
-.hero-title {
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-    position: relative;
-    z-index: 2;
-}
-
-.hero-title .highlight {
-    color: var(--accent-orange);
-}
-
-.hero-subtitle {
-    font-size: 1.1rem;
-    font-weight: 300;
-    opacity: 0.9;
-    margin-bottom: 2.5rem;
-    max-width: 600px;
-    position: relative;
-    z-index: 2;
-}
-
-/* ===== 9. CARDS GENERALES ===== */
+/* ===== 9. CARDS ===== */
 .content-card,
 .form-card {
     background: #ffffff;
@@ -296,48 +384,74 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     padding: 2.5rem;
 }
 
-.feature-card {
+.feature-card,
+.quick-access-card {
     background: #ffffff;
     border-radius: var(--radius-md);
     padding: 2rem;
-    transition: var(--transition-base);
     border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
     height: 100%;
+    text-align: center;
     cursor: pointer;
+    transition: var(--transition-base);
 }
 
-.feature-card:hover {
+.feature-card:hover,
+.quick-access-card:hover {
     transform: translateY(-8px);
     box-shadow: var(--shadow-lg);
     border-color: var(--accent-orange);
 }
 
-.feature-icon {
-    width: 60px;
-    height: 60px;
+.feature-icon,
+.quick-access-icon {
+    width: 70px;
+    height: 70px;
     background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
-    border-radius: 12px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.8rem;
+    font-size: 2rem;
     color: #ffffff;
-    margin-bottom: 1.5rem;
+    margin: 0 auto 1.5rem;
 }
 
-.feature-title {
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    font-size: 1.8rem;
+}
+
+.quick-access-icon.danger {
+    background: linear-gradient(135deg, #dc3545, #c82333);
+}
+
+.quick-access-card.danger {
+    border-color: var(--danger);
+}
+
+.feature-title,
+.quick-access-title {
     font-size: 1.2rem;
     font-weight: 600;
     color: var(--primary-dark);
     margin-bottom: 0.75rem;
 }
 
-.feature-text {
+.feature-text,
+.quick-access-text {
     color: var(--text-muted);
     font-size: 0.95rem;
 }
 
-/* ===== 10. FORMULARIO ===== */
+.quick-access-text {
+    margin-bottom: 1.5rem;
+}
+
+/* ===== 10. FORMULARIOS ===== */
 .form-title {
     font-size: 1.5rem;
     font-weight: 700;
@@ -365,13 +479,21 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
 
 .form-control,
 .form-select {
-    border: 2px solid var(--border-color);
-    border-radius: var(--radius-sm);
-    padding: 0.7rem 1rem;
-    font-size: 0.95rem;
-    transition: var(--transition-base);
-    background: #ffffff;
-    width: 100%;
+    background-color: #ffffff;
+    /* Flecha SVG naranja inline */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23FF8C00' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.75rem center;
+    background-repeat: no-repeat;
+    background-size: 16px 12px;
+    padding-right: 2.5rem;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.form-select:focus {
+    border-color: var(--accent-orange);
+    box-shadow: 0 0 0 3px rgba(255, 140, 0, 0.1);
 }
 
 .form-control:focus,
@@ -389,7 +511,6 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     color: var(--accent-orange);
 }
 
-/* ✅ Input group sin romper el borde en focus */
 .input-group .form-control {
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
@@ -426,22 +547,7 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
 .section-divider::before { margin-right: 1rem; }
 .section-divider::after { margin-left: 1rem; }
 
-.info-box {
-    background: rgba(255, 140, 0, 0.08);
-    border-left: 4px solid var(--accent-orange);
-    padding: 1rem 1.2rem;
-    border-radius: 8px;
-    margin-bottom: 2rem;
-    font-size: 0.9rem;
-    color: #555;
-}
-
-.info-box i {
-    color: var(--accent-orange);
-    margin-right: 0.5rem;
-}
-
-/* ===== 11. LISTAR ===== */
+/* ===== 11. LISTAR / TABLAS ===== */
 .stats-row {
     display: flex;
     gap: 1rem;
@@ -458,7 +564,6 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     border-left: 4px solid var(--accent-orange);
     box-shadow: var(--shadow-sm);
     transition: var(--transition-base);
-    cursor: default;
 }
 
 .stat-card:hover {
@@ -519,9 +624,8 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
 }
 
 .table-modern {
-    border-collapse: separate;
-    border-spacing: 0;
     width: 100%;
+    border-spacing: 0;
 }
 
 .table-modern thead th {
@@ -542,7 +646,6 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     transition: background-color var(--transition-base);
 }
 
-/* ✅ Sin transform: scale que rompe el layout */
 .table-modern tbody tr:hover {
     background: rgba(255, 140, 0, 0.05);
 }
@@ -585,13 +688,13 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
 
 .reponer-item {
     background: #ffffff;
+    border: 1px solid #ffe5b4;
     border-radius: 10px;
     padding: 0.8rem 1rem;
     margin-bottom: 0.5rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border: 1px solid #ffe5b4;
     transition: var(--transition-base);
 }
 
@@ -624,7 +727,6 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Poppins', sans-serif;
 }
 
 .login-container {
@@ -685,14 +787,14 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     background: linear-gradient(135deg, var(--accent-orange), var(--accent-orange-hover));
     border: none;
     color: #ffffff;
+    width: 100%;
     padding: 0.9rem;
+    font-size: 1rem;
     font-weight: 600;
     border-radius: var(--radius-pill);
-    width: 100%;
-    font-size: 1rem;
-    transition: var(--transition-base);
-    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
     cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    transition: var(--transition-base);
 }
 
 .btn-login:hover {
@@ -718,118 +820,11 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
 .login-footer-text {
     text-align: center;
     margin-top: 2rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.75);
     font-size: 0.85rem;
 }
 
-/* ===== 13. BIENVENIDA ===== */
-.welcome-hero {
-    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary-blue) 100%);
-    color: #ffffff;
-    padding: 4rem 0;
-    position: relative;
-    overflow: hidden;
-}
-
-.welcome-hero::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    right: -10%;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(255, 140, 0, 0.15) 0%, transparent 70%);
-    border-radius: 50%;
-    pointer-events: none;
-}
-
-.welcome-badge {
-    display: inline-block;
-    background: rgba(255, 140, 0, 0.15);
-    color: var(--accent-orange);
-    padding: 0.5rem 1.2rem;
-    border-radius: var(--radius-pill);
-    font-size: 0.85rem;
-    font-weight: 500;
-    margin-bottom: 1.5rem;
-    border: 1px solid rgba(255, 140, 0, 0.3);
-}
-
-.welcome-title {
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1.1;
-    margin-bottom: 1.5rem;
-}
-
-.welcome-title .highlight {
-    color: var(--accent-orange);
-}
-
-.welcome-subtitle {
-    font-size: 1.1rem;
-    font-weight: 300;
-    opacity: 0.9;
-    margin-bottom: 0;
-}
-
-.welcome-icon {
-    font-size: 12rem;
-    color: rgba(255, 140, 0, 0.3);
-}
-
-.quick-access-card {
-    background: #ffffff;
-    border-radius: var(--radius-md);
-    padding: 2rem;
-    box-shadow: var(--shadow-md);
-    transition: var(--transition-base);
-    border: 1px solid var(--border-color);
-    height: 100%;
-    text-align: center;
-    cursor: pointer;
-}
-
-.quick-access-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-lg);
-    border-color: var(--accent-orange);
-}
-
-.quick-access-card.danger {
-    border-color: var(--danger);
-}
-
-.quick-access-icon {
-    width: 70px;
-    height: 70px;
-    background: linear-gradient(135deg, var(--accent-orange), var(--accent-yellow));
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    color: #ffffff;
-    margin: 0 auto 1.5rem;
-}
-
-.quick-access-icon.danger {
-    background: linear-gradient(135deg, #dc3545, #c82333);
-}
-
-.quick-access-title {
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: var(--primary-dark);
-    margin-bottom: 0.75rem;
-}
-
-.quick-access-text {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-}
-
+/* ===== 13. BIENVENIDA (extras) ===== */
 .session-info {
     background: rgba(255, 140, 0, 0.08);
     border-left: 4px solid var(--accent-orange);
@@ -852,7 +847,6 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    text-decoration: none;
     cursor: pointer;
     transition: var(--transition-base);
 }
@@ -865,6 +859,7 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     font-weight: 600;
     border-radius: var(--radius-pill);
     box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+    text-decoration: none;
 }
 
 .btn-primary-custom:hover {
@@ -881,6 +876,7 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     padding: 0.75rem 2rem;
     font-weight: 600;
     border-radius: var(--radius-pill);
+    text-decoration: none;
 }
 
 .btn-outline-custom:hover {
@@ -896,6 +892,7 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     padding: 0.7rem 2rem;
     font-weight: 600;
     border-radius: var(--radius-pill);
+    text-decoration: none;
 }
 
 .btn-secondary-custom:hover {
@@ -904,43 +901,15 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     color: var(--primary-dark);
 }
 
-/* ===== 15. TECH BADGES ===== */
-.tech-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--light-bg);
-    color: var(--primary-dark);
-    padding: 0.75rem 1.5rem;
-    border-radius: var(--radius-pill);
-    font-weight: 500;
-    margin: 0.3rem;
-    transition: var(--transition-base);
-    border: 2px solid transparent;
-    text-decoration: none;
-    cursor: pointer;
-}
-
-.tech-badge:hover {
-    background: #ffffff;
-    border-color: var(--accent-orange);
-    transform: translateY(-3px);
-    box-shadow: 0 5px 15px rgba(255, 140, 0, 0.15);
-}
-
-.tech-badge i {
-    color: var(--accent-orange);
-}
-
-/* ===== 16. ALERTAS GLOBALES ===== */
+/* ===== 15. ALERTAS ===== */
 .alert-global {
-    border-radius: 12px;
     border: none;
+    border-radius: 12px;
     padding: 1rem 1.5rem;
     margin-bottom: 1.5rem;
 }
 
-/* ===== 17. RESPONSIVE ===== */
+/* ===== 16. RESPONSIVE ===== */
 @media (max-width: 768px) {
     .hero-title,
     .welcome-title {
@@ -969,6 +938,10 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
         min-width: 100%;
     }
 
+    .stats-row {
+        flex-direction: column;
+    }
+
     .toolbar {
         flex-direction: column;
         align-items: stretch;
@@ -990,10 +963,6 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     .quick-access-card {
         padding: 1.5rem;
     }
-
-    .stats-row {
-        flex-direction: column;
-    }
 }
 
 @media (max-width: 576px) {
@@ -1014,7 +983,7 @@ nav.navbar.navbar-ferretech .navbar-toggler:focus {
     }
 }
 
-/* ===== 18. PRINT (Impresion) ===== */
+/* ===== 17. IMPRESIÓN ===== */
 @media print {
     .navbar-ferretech,
     .footer-ferretech,
