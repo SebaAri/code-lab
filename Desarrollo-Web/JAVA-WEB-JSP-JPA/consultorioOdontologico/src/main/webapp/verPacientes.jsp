@@ -1,4 +1,3 @@
-
 <%@page import="logica.Paciente"%>
 <%@page import="java.util.List"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -37,7 +36,7 @@
                             <th>Teléfono</th>
                             <th>Dirección</th>
                             <th>Fecha de nacimiento</th>
-                            <th style="width: 210px;">Acción</th>
+                            <th style="min-width: 200px;">Acción</th>
                         </tr>
                     </thead>
 
@@ -67,48 +66,53 @@
                             <% for (Paciente pac : listaPacientes) { %>
 
                                 <tr>
-                                    <td><%=pac.getId() %></td>
+                                    <td><%= pac.getId() %></td>
                                     <td><%= pac.getDni() %></td>
                                     <td><%= pac.getNombre() %></td>
-                                    <td><%=pac.getApellido() %></td>
+                                    <td><%= pac.getApellido() %></td>
                                     <td><%= pac.getTelefono() %></td>
                                     <td><%= pac.getDireccion() %></td>
-                                    <td><%= pac.getFecha_nacim() %></td>
-
                                     <td>
-                                        <div class="d-flex justify-content-center gap-2">
+                                        <% 
+                                            if (pac.getFecha_nacim() != null) {
+                                                out.print(pac.getFecha_nacim().format(
+                                                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                                                ));
+                                            }
+                                        %>
+                                    </td>
 
-                                            <!-- Formulario Eliminar -->
-                                            <form action="SvElimPacientes"
-                                                  method="POST"
-                                                  onsubmit="return confirm('¿Desea eliminar este paciente?');">
+                                    <td class="text-center text-nowrap">
+                                        <!-- Formulario Eliminar -->
+                                        <form action="SvElimPacientes"
+                                              method="POST"
+                                              onsubmit="return confirm('¿Desea eliminar este paciente?');"
+                                              style="display: inline;">
 
-                                                <input type="hidden" name="id"
-                                                       value="<%= pac.getId() %>">
+                                            <input type="hidden" name="id"
+                                                   value="<%= pac.getId() %>">
 
-                                                <button type="submit"
-                                                        class="btn btn-primary btn-user btn-block"
-                                                        style="background-color: red;">
-                                                    <i class="fas fa-trash-alt"></i>
-                                                    Eliminar
-                                                </button>
-                                            </form>
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm mr-1">
+                                                <i class="fas fa-trash-alt"></i>
+                                                Eliminar
+                                            </button>
+                                        </form>
 
-                                            <!-- Formulario Editar -->
-                                            <form action="SvEditPacientes"
-                                                  method="GET">
+                                        <!-- Formulario Editar -->
+                                        <form action="SvEditPacientes"
+                                              method="GET"
+                                              style="display: inline;">
 
-                                                <input type="hidden" name="id"
-                                                       value="<%=pac.getId() %>">
+                                            <input type="hidden" name="id"
+                                                   value="<%= pac.getId() %>">
 
-                                                <button type="submit"
-                                                        class="btn btn-primary btn-user btn-block">
-                                                    <i class="fas fa-pencil-alt"></i>
-                                                    Editar
-                                                </button>
-                                            </form>
-
-                                        </div>
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-sm">
+                                                <i class="fas fa-pencil-alt"></i>
+                                                Editar
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
 
@@ -117,7 +121,7 @@
                         <% } else { %>
 
                             <tr>
-                                <td colspan="9" class="text-center text-danger">
+                                <td colspan="8" class="text-center text-danger">
                                     No hay pacientes registrados.
                                 </td>
                             </tr>

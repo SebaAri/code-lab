@@ -1,4 +1,3 @@
-
 <%@page import="logica.Odontologo"%>
 <%@page import="java.util.List"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
@@ -38,7 +37,7 @@
                             <th>Dirección</th>
                             <th>Fecha de nacimiento</th>
                             <th>Especialidad</th>
-                            <th style="width: 210px;">Acción</th>
+                            <th style="min-width: 200px;">Acción</th>
                         </tr>
                     </thead>
 
@@ -75,43 +74,48 @@
                                     <td><%= od.getApellido() %></td>
                                     <td><%= od.getTelefono() %></td>
                                     <td><%= od.getDireccion() %></td>
-                                    <td><%= od.getFecha_nacim() %></td>
+                                    <td>
+                                        <% 
+                                            if (od.getFecha_nacim() != null) {
+                                                out.print(od.getFecha_nacim().format(
+                                                    java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")
+                                                ));
+                                            }
+                                        %>
+                                    </td>
                                     <td><%= od.getEspecialidad() %></td>
 
-                                    <td>
-                                        <div class="d-flex justify-content-center gap-2">
+                                    <td class="text-center text-nowrap">
+                                        <!-- Formulario Eliminar -->
+                                        <form action="SvElimOdontologos"
+                                              method="POST"
+                                              onsubmit="return confirm('¿Desea eliminar este odontólogo?');"
+                                              style="display: inline;">
 
-                                            <!-- Formulario Eliminar -->
-                                            <form action="SvElimOdontologos"
-                                                  method="POST"
-                                                  onsubmit="return confirm('¿Desea eliminar este odontólogo?');">
+                                            <input type="hidden" name="id"
+                                                   value="<%= od.getId() %>">
 
-                                                <input type="hidden" name="id"
-                                                       value="<%= od.getId() %>">
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm mr-1">
+                                                <i class="fas fa-trash-alt"></i>
+                                                Eliminar
+                                            </button>
+                                        </form>
 
-                                                <button type="submit"
-                                                        class="btn btn-primary btn-user btn-block"
-                                                        style="background-color: red;">
-                                                    <i class="fas fa-trash-alt"></i>
-                                                    Eliminar
-                                                </button>
-                                            </form>
+                                        <!-- Formulario Editar -->
+                                        <form action="SvEditOdontologos"
+                                              method="GET"
+                                              style="display: inline;">
 
-                                            <!-- Formulario Editar -->
-                                            <form action="SvEditOdontologos"
-                                                  method="GET">
+                                            <input type="hidden" name="id"
+                                                   value="<%= od.getId() %>">
 
-                                                <input type="hidden" name="id"
-                                                       value="<%= od.getId() %>">
-
-                                                <button type="submit"
-                                                        class="btn btn-primary btn-user btn-block">
-                                                    <i class="fas fa-pencil-alt"></i>
-                                                    Editar
-                                                </button>
-                                            </form>
-
-                                        </div>
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-sm">
+                                                <i class="fas fa-pencil-alt"></i>
+                                                Editar
+                                            </button>
+                                        </form>
                                     </td>
                                 </tr>
 

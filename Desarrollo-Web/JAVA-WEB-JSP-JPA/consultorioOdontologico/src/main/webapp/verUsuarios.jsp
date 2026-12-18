@@ -25,7 +25,7 @@
                             <th>ID</th>
                             <th>Nombre de Usuario</th>
                             <th>Rol</th>
-                            <th style="width: 210px;">Acción</th>
+                            <th style="min-width: 200px;">Acción</th>
                         </tr>
                     </thead>
                     
@@ -34,7 +34,7 @@
                             <th>ID</th>
                             <th>Nombre de Usuario</th>
                             <th>Rol</th>
-                            <th style="width: 210px;">Acción</th>
+                            <th>Acción</th>
                         </tr>
                     </tfoot>
 
@@ -50,24 +50,25 @@
                                     <td><%= usu.getId_Usuario() %></td>
                                     <td><%= usu.getNombreUsuario() %></td>
                                     <td><%= usu.getRol() %></td>
-                                    <td style="display: flex; width: 230px;">
+                                    <td class="text-center text-nowrap">
                                         
                                         <!-- Formulario Eliminar -->
-                                        <form name="eliminar" action="SvElimUsuarios" method="POST">
-                                            <button type="submit" class="btn btn-primary btn-user btn-block" 
-                                                    style="background-color:red; margin-right: 5px;">
+                                        <form name="eliminar" action="SvElimUsuarios" method="POST"
+                                              onsubmit="return confirm('¿Desea eliminar este usuario?');"
+                                              style="display: inline;">
+                                            <input type="hidden" name="id" value="<%= usu.getId_Usuario() %>">
+                                            <button type="submit" class="btn btn-danger btn-sm mr-1">
                                                 <i class="fas fa-trash-alt"></i> Eliminar
                                             </button>
-                                            <input type="hidden" name="id" value="<%= usu.getId_Usuario() %>">
                                         </form>
 
                                         <!-- Formulario Editar -->
-                                        <form name="editar" action="SvEditUsuarios" method="GET">
-                                            <button type="submit" class="btn btn-primary btn-user btn-block" 
-                                                    style="margin-left: 5px;">
+                                        <form name="editar" action="SvEditUsuarios" method="GET"
+                                              style="display: inline;">
+                                            <input type="hidden" name="id" value="<%= usu.getId_Usuario() %>">
+                                            <button type="submit" class="btn btn-primary btn-sm">
                                                 <i class="fas fa-pencil-alt"></i> Editar
                                             </button>
-                                            <input type="hidden" name="id" value="<%= usu.getId_Usuario() %>">
                                         </form>
 
                                     </td>

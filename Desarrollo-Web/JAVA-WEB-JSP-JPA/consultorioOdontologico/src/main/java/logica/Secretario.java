@@ -2,6 +2,7 @@
 package logica;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.Date;
 import javax.persistence.Entity;
 import javax.persistence.OneToOne;
@@ -15,7 +16,7 @@ public class Secretario extends Persona implements Serializable {
     public Secretario() {
     }
 
-    public Secretario(String sector, Usuario UnUsuario, int id, String dni, String nombre, String apellido, String telefono, String direccion, Date fecha_nacim) {
+    public Secretario(String sector, Usuario UnUsuario, int id, String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fecha_nacim) {
         super(id, dni, nombre, apellido, telefono, direccion, fecha_nacim);
         this.sector = sector;
         this.UnUsuario = UnUsuario;

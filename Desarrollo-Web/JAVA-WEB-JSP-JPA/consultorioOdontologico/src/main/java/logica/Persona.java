@@ -1,15 +1,13 @@
 package logica;
 
 import java.io.Serializable;
-import java.util.Date;
+import java.time.LocalDate;
 import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Inheritance;
 import javax.persistence.InheritanceType;
-import javax.persistence.Temporal;
-import javax.persistence.TemporalType; 
 
 @Entity
 @Inheritance(strategy = InheritanceType.TABLE_PER_CLASS)
@@ -25,14 +23,14 @@ public class Persona implements Serializable {
     private String telefono;
     private String direccion;
 
-    @Temporal(TemporalType.DATE)  
-    private Date fecha_nacim;
+    private LocalDate fecha_nacim;
 
     public Persona() {
-        // constructor
+        // constructor vacío obligatorio para JPA
     }
 
-    public Persona(int id, String dni, String nombre, String apellido, String telefono, String direccion, Date fecha_nacim) {
+    public Persona(int id, String dni, String nombre, String apellido, 
+                   String telefono, String direccion, LocalDate fecha_nacim) {
         this.id = id;
         this.dni = dni;
         this.nombre = nombre;
@@ -49,10 +47,6 @@ public class Persona implements Serializable {
     public void setId(int id) {
         this.id = id;
     }
-
-
-
-  
 
     public String getDni() {
         return dni;
@@ -94,17 +88,25 @@ public class Persona implements Serializable {
         this.direccion = direccion;
     }
 
-    public Date getFecha_nacim() {
+    public LocalDate getFecha_nacim() {
         return fecha_nacim;
     }
 
-    public void setFecha_nacim(Date fecha_nacim) {
+    public void setFecha_nacim(LocalDate fecha_nacim) {
         this.fecha_nacim = fecha_nacim;
     }
 
-   public void setFechanac(Date fecha) {
-    this.fecha_nacim = fecha;
-}
-    
-    
+    // Setter alternativo que acepta Date (por compatibilidad)
+    public void setFechanac(java.util.Date fecha) {
+        if (fecha != null) {
+            this.fecha_nacim = fecha.toInstant()
+                .atZone(java.time.ZoneId.systemDefault())
+                .toLocalDate();
+        }
+    }
+
+    // Setter que acepta LocalDate
+    public void setFechanac(LocalDate fecha) {
+        this.fecha_nacim = fecha;
+    }
 }

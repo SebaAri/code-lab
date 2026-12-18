@@ -1,7 +1,7 @@
 
 package logica;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.List;
 import javax.persistence.Entity;
 import javax.persistence.OneToMany;
@@ -19,7 +19,7 @@ public class Paciente extends Persona{
     public Paciente() {
     }
 
-    public Paciente(Boolean tiene_OS, String tipo_sangre, Responsable un_responsable, List<Turno> ListaTurno, int id, String dni, String nombre, String apellido, String telefono, String direccion, Date fecha_nacim) {
+    public Paciente(Boolean tiene_OS, String tipo_sangre, Responsable un_responsable, List<Turno> ListaTurno, int id, String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fecha_nacim) {
         super(id, dni, nombre, apellido, telefono, direccion, fecha_nacim);
         this.tiene_OS = tiene_OS;
         this.tipo_sangre = tipo_sangre;
@@ -73,7 +73,7 @@ public class Paciente extends Persona{
     }
 
 @Override
-public void setFechanac(Date fecha) {
+public void setFechanac(LocalDate fecha) {
     super.setFechanac(fecha);
 }
 

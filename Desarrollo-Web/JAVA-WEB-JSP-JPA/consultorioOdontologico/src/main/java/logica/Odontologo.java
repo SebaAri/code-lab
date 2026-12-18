@@ -1,6 +1,7 @@
 
 package logica;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 import javax.persistence.Entity;
@@ -24,7 +25,7 @@ public class Odontologo extends Persona{
 public Odontologo(String especialidad, List<Turno> ListaTurno,
         Usuario Unusuario, Horario Unhorario,
         int id, String dni, String nombre, String apellido,
-        String telefono, String direccion, Date fecha_nacim) {
+        String telefono, String direccion, LocalDate fecha_nacim) {
 
     super(id, dni, nombre, apellido, telefono, direccion, fecha_nacim);
 
@@ -76,6 +77,10 @@ public Odontologo(String especialidad, List<Turno> ListaTurno,
     }
 
     public void setFechanac(Date fecha) {
+        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    }
+
+    void setFecha_nacim(Date fecha) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
     

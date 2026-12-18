@@ -1,7 +1,7 @@
 
 package logica;
 
-import java.util.Date;
+import java.time.LocalDate;
 import javax.persistence.Entity;
 @Entity
 public class Responsable extends Persona {
@@ -11,7 +11,7 @@ public class Responsable extends Persona {
     public Responsable() {
     }
 
-    public Responsable(String tipo_responsabilidad, int id, String dni, String nombre, String apellido, String telefono, String direccion, Date fecha_nacim) {
+    public Responsable(String tipo_responsabilidad, int id, String dni, String nombre, String apellido, String telefono, String direccion, LocalDate fecha_nacim) {
         super(id, dni, nombre, apellido, telefono, direccion, fecha_nacim);
         this.tipo_responsabilidad = tipo_responsabilidad;
     }
