@@ -1,0 +1,104 @@
+# ==============================
+# MAVEN
+# ==============================
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ==============================
+# JAVA / SPRING BOOT
+# ==============================
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# ==============================
+# IDE - INTELLIJ IDEA
+# ==============================
+.idea/
+*.iml
+*.ipr
+*.iws
+out/
+.idea_modules/
+
+# ==============================
+# IDE - ECLIPSE
+# ==============================
+.classpath
+.project
+.settings/
+bin/
+*.pydevproject
+
+# ==============================
+# IDE - VS CODE
+# ==============================
+.vscode/
+!.vscode/extensions.json
+
+# ==============================
+# OS - WINDOWS
+# ==============================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+
+# ==============================
+# OS - MACOS
+# ==============================
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+# ==============================
+# OS - LINUX
+# ==============================
+*~
+
+# ==============================
+# ARCHIVOS DE ENTORNO Y SECRETOS
+# ==============================
+*.env
+*.env.local
+application-local.properties
+application-local.yml
+secrets/
+
+# ==============================
+# NODE (Por si usás frontend con npm)
+# ==============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
