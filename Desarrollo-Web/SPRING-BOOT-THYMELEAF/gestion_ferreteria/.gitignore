@@ -102,3 +102,55 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# ==============================
+# DOCKER
+# ==============================
+docker-compose.override.yml
+docker-compose.override.yaml
+Dockerfile.local
+.dockerignore.bak
+*.tar
+*.tar.gz
+
+# ==============================
+# BASE DE DATOS / DUMPS
+# ==============================
+*.sql.bak
+*.dump
+*.db
+*.sqlite
+*.mv.db
+*.trace.db
+data/
+mysql_data/
+db_data/
+
+# ==============================
+# LOGS DE JVM / DEBUG
+# ==============================
+replay_pid*.log
+*.hprof
+*.jfr
+logs/
+spring.log
+
+# ==============================
+# SECRETOS (agregar al que ya tenés)
+# ==============================
+application-dev.properties
+application-dev.yml
+application-prod.properties
+application-prod.yml
+*.pem
+*.key
+*.crt
+credentials.json
+serviceAccountKey.json
+
+# ==============================
+# TESTS / COBERTURA
+# ==============================
+coverage/
+*.exec
+test-output/
