@@ -5,6 +5,7 @@
   <img src="https://img.shields.io/badge/Spring_Boot-4.2.0-6DB33F?style=for-the-badge&logo=spring&logoColor=white" alt="Spring Boot">
   <img src="https://img.shields.io/badge/Thymeleaf-3.1.7-005F0F?style=for-the-badge&logo=thymeleaf&logoColor=white" alt="Thymeleaf">
   <img src="https://img.shields.io/badge/MySQL-8.4-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL">
+  <img src="https://img.shields.io/badge/Docker-27.x-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge" alt="License MIT">
 </p>
 
@@ -16,6 +17,7 @@
   <a href="#-características">Características</a> •
   <a href="#-stack-tecnológico">Stack</a> •
   <a href="#-instalación">Instalación</a> •
+  <a href="#-ejecución-con-docker">Docker</a> •
   <a href="#-uso">Uso</a> •
   <a href="#-api-rest">API REST</a> •
   <a href="#-autor">Autor</a>
@@ -81,6 +83,7 @@
 - ✅ Separación de responsabilidades (API REST vs Vistas Web)
 - ✅ Patrón Repository con Spring Data JPA
 - ✅ Inyección de dependencias con Spring
+- ✅ Contenedorización con Docker y Docker Compose
 
 ---
 
@@ -97,6 +100,7 @@
 | **Jakarta Validation** | 3.1.1 | Validación de formularios |
 | **MySQL** | 8.4.7 | Base de datos de producción |
 | **H2 Database** | 2.5.252 | Base de datos de desarrollo |
+| **Docker / Compose** | Latest | Contenedorización y despliegue |
 | **Bootstrap** | 5.3.2 | Framework CSS |
 | **Bootstrap Icons** | 1.11.1 | Iconografía |
 | **Lombok** | 1.18.48 | Reducción de boilerplate |
@@ -113,14 +117,15 @@
 - **Maven 3.10+** ([Descargar](https://maven.apache.org/download.cgi))
 - **MySQL 8.4+** ([Descargar](https://dev.mysql.com/downloads/mysql/))
 - **Git** ([Descargar](https://git-scm.com/downloads))
+- **Docker & Docker Compose** *(opcional, para despliegue en contenedores)* ([Descargar](https://www.docker.com/products/docker-desktop/))
 - **IDE recomendado:** NetBeans, IntelliJ IDEA o Eclipse
 
-### Pasos de Instalación
+### Pasos de Instalación (Local)
 
 #### 1. Clonar el repositorio
 
 ```bash
-git clone https://github.com/SebaAri/gestion_ferreteria.git
+git clone [https://github.com/SebaAri/gestion_ferreteria.git](https://github.com/SebaAri/gestion_ferreteria.git)
 cd gestion_ferreteria
 ```
 
@@ -172,6 +177,93 @@ server.port=8080
 ```
 
 La aplicación estará disponible en: `http://localhost:8080`
+
+---
+
+## 🐳 Ejecución con Docker
+
+Podés levantar tanto la aplicación **FerreTech** como la base de datos **MySQL 8.4** de forma aislada y automática utilizando Docker.
+
+### 1. Crear el `Dockerfile`
+
+En la raíz del proyecto:
+
+```dockerfile
+# Etapa de compilación
+FROM eclipse-temurin:27-jdk AS build
+WORKDIR /app
+COPY . .
+RUN ./mvnw clean package -DskipTests
+
+# Etapa de ejecución
+FROM eclipse-temurin:27-jre
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
+```
+
+### 2. Crear el `docker-compose.yml`
+
+En la raíz del proyecto:
+
+```yaml
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: ferretech-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ferreteria_db
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: ferretech-app
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/ferreteria_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: rootpassword
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.MySQLDialect
+
+volumes:
+  mysql_data:
+```
+
+### 3. Levantar los contenedores
+
+```bash
+# Construir la imagen y levantar los servicios en segundo plano
+docker compose up -d --build
+```
+
+La aplicación estará disponible en: `http://localhost:8080`
+
+### 4. Comandos Docker Útiles
+
+| Comando | Descripción |
+| :--- | :--- |
+| `docker compose up -d --build` | Construye y levanta la app y MySQL |
+| `docker compose ps` | Muestra el estado de los contenedores |
+| `docker compose logs -f app` | Ver logs de la aplicación en tiempo real |
+| `docker compose down` | Detiene y elimina los contenedores |
+| `docker compose down -v` | Detiene los contenedores y borra el volumen de la BD |
 
 ---
 
@@ -357,6 +449,8 @@ gestion_ferreteria/
 │   └── test/
 │       └── java/com/ariel/ferreteria/
 │           └── FerreteriaApplicationTests.java
+├── Dockerfile                       # Imagen de la aplicación
+├── docker-compose.yml               # Orquestación de app + MySQL
 ├── pom.xml                          # Dependencias Maven
 └── README.md                        # Este archivo
 ```
@@ -465,6 +559,7 @@ taskkill /PID <PID> /F
 - [Documentación de Spring Boot](https://docs.spring.io/spring-boot/index.html)
 - [Documentación de Thymeleaf](https://www.thymeleaf.org/documentation.html)
 - [Documentación de Spring Data JPA](https://docs.spring.io/spring-data/jpa/reference/)
+- [Documentación de Docker](https://docs.docker.com/)
 - [Bootstrap 5 Documentation](https://getbootstrap.com/docs/5.3/getting-started/introduction/)
 
 ---
@@ -481,18 +576,6 @@ taskkill /PID <PID> /F
 ## 📄 Licencia
 
 Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
-
----
-
-## 🤝 Contribuciones
-
-Las contribuciones, issues y feature requests son bienvenidos. No dudes en abrir un issue o hacer un pull request.
-
-1. Fork el proyecto
-2. Creá tu branch feature (`git checkout -b feature/AmazingFeature`)
-3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
-4. Push al branch (`git push origin feature/AmazingFeature`)
-5. Abrí un Pull Request
 
 ---
 
