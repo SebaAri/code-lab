@@ -4,26 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5d0955a4-6ad0-4c9b-a864-2278f4f6efc9" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/controller/ProductoController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/controller/SucursalController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/controller/VentaController.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/exception/ResourceNotFoundException.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Producto.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Sucursal.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Venta.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/repository/ProductoRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/repository/SucursalRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/repository/VentaRepository.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/service/IProductoService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/service/ISucursalService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/service/IVentaService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/service/ProductoService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/service/SucursalService.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/service/VentaService.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../SPRING-BOOT-THYMELEAF/gestion_ferreteria/src/main/java/com/ariel/ferreteria/model/Herramienta.java" beforeDir="false" afterPath="$PROJECT_DIR$/../../SPRING-BOOT-THYMELEAF/gestion_ferreteria/src/main/java/com/ariel/ferreteria/model/Herramienta.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/../../SPRING-BOOT-THYMELEAF/postman/collections/API-Herramientas.postman_collection.json" beforeDir="false" />
-    </list>
+    <list default="true" id="5d0955a4-6ad0-4c9b-a864-2278f4f6efc9" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
