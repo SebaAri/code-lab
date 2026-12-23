@@ -1,5 +1,6 @@
 package com.ariel.cadena_supermercados.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -31,6 +32,7 @@ public class Venta {
     // ✅ Relación ManyToOne con Sucursal (UNA sola)
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "sucursal_id", nullable = false)
+    @JsonIgnore
     private Sucursal sucursal;
 
     // ✅ Relación ManyToMany con Producto

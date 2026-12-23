@@ -1,5 +1,6 @@
 package com.ariel.cadena_supermercados.model;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -35,6 +36,7 @@ public class Producto {
 
     // ✅ Relación ManyToMany bidireccional (lado inverso)
     @ManyToMany(mappedBy = "productos")
+    @JsonIgnore
     private List<Venta> ventas = new ArrayList<>();
 
     // Constructor vacío (requerido por JPA)
