@@ -49,7 +49,7 @@ Editar el archivo `src/main/resources/application.properties`:
 
 ```properties
 # Configuración de la base de datos
-spring.datasource.url=jdbc:mysql://localhost:3306/cadena\_supermercados?useSSL=false\&serverTimezone=UTC
+spring.datasource.url=jdbc:mysql://localhost:3306/cadena_supermercados?useSSL=false\&serverTimezone=UTC
 spring.datasource.username=root
 spring.datasource.password=
 
