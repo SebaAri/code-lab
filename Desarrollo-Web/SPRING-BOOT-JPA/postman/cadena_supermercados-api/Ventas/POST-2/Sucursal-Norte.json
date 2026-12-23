@@ -1,0 +1,10 @@
+{
+  "fecha": "2026-12-23",
+  "cantidad": 2,
+  "total": 6390.75,
+  "sucursal": { "id": 2 },
+  "productos": [
+    { "id": 3 },
+    { "id": 5 }
+  ]
+}

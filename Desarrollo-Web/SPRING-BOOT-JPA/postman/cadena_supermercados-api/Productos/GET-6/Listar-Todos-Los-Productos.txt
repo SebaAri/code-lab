@@ -1,0 +1,4 @@
+🔵 GET — Consultar Productos
+6. Listar todos los Productos
+
+GET http://localhost:8080/api/productos

@@ -1,0 +1,4 @@
+🔵 GET — Consultar Ventas
+6. Listar todas las Ventas
+
+GET http://localhost:8080/api/ventas
