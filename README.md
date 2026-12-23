@@ -26,8 +26,10 @@ code-lab/
 │   │   └───To-Do-List
 │   ├───JAVA-WEB-JSP-JPA
 │   │   └───consultorioOdontologico
-│   └───SPRING-BOOT-THYMELEAF
-│       └───gestion_ferreteria
+│   ├───SPRING-BOOT-THYMELEAF
+│   │   └───gestion_ferreteria
+│   └───SPRING-BOOT-JPA
+│       └───cadena_supermercados
 └───Proyectos_java
     ├───PeluqueriaCanina
     └───SorteoSupermercado
