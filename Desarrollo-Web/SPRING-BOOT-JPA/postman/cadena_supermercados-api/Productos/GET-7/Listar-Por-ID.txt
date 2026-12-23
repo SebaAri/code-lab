@@ -1,3 +1,0 @@
-7. Obtener Producto por ID
-
-GET http://localhost:8080/api/productos/1

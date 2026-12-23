@@ -1,7 +1,0 @@
-{
-  "nombre": "Sucursal Norte",
-  "direccion": "Ruta 8 Km 45, Local 5",
-  "ciudad": "Rosario",
-  "telefono": "+54 341 422-3344",
-  "gerente": "María González"
-}

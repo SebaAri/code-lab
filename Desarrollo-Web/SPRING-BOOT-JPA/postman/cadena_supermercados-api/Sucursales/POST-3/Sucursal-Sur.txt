@@ -1,7 +1,0 @@
-{
-  "nombre": "Sucursal Sur",
-  "direccion": "Av. Colón 567",
-  "ciudad": "Córdoba",
-  "telefono": "+54 351 411-2233",
-  "gerente": "Juan Pérez"
-}

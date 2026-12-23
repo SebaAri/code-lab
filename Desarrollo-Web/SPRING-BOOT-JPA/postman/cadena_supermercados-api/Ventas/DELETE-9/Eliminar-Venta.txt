@@ -1,4 +1,0 @@
-🔴 DELETE — Eliminar Venta
-9. Eliminar Venta
-
-DELETE http://localhost:8080/api/ventas/1

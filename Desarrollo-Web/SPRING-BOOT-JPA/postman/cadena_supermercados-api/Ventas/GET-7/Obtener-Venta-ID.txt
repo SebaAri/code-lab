@@ -1,3 +1,0 @@
-7. Obtener Venta por ID
-
-GET http://localhost:8080/api/ventas/1

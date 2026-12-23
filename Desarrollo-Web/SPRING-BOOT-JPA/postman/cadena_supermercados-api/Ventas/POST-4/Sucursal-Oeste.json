@@ -1,9 +1,0 @@
-{
-  "fecha": "2026-12-21",
-  "cantidad": 1,
-  "total": 4500.75,
-  "sucursal": { "id": 4 },
-  "productos": [
-    { "id": 3 }
-  ]
-}

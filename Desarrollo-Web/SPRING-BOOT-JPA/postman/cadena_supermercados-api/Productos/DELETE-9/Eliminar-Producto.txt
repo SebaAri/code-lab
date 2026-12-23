@@ -1,4 +1,0 @@
-🔴 DELETE — Eliminar Producto
-9. Eliminar Producto
-
-DELETE http://localhost:8080/api/productos/1
