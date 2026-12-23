@@ -1,0 +1,517 @@
+{
+  "info": {
+    "name": "Cadena Supermercados API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección completa de endpoints para la API de Cadena de Supermercados"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Sucursales",
+      "item": [
+        {
+          "name": "Crear Sucursal 1 - Centro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Centro\",\n  \"direccion\": \"Av. Corrientes 1234\",\n  \"ciudad\": \"Buenos Aires\",\n  \"telefono\": \"+54 11 4567-8900\",\n  \"gerente\": \"Carlos Rodríguez\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sucursales",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales"]
+            }
+          }
+        },
+        {
+          "name": "Crear Sucursal 2 - Norte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Norte\",\n  \"direccion\": \"Ruta 8 Km 45, Local 5\",\n  \"ciudad\": \"Rosario\",\n  \"telefono\": \"+54 341 422-3344\",\n  \"gerente\": \"María González\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sucursales",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales"]
+            }
+          }
+        },
+        {
+          "name": "Crear Sucursal 3 - Sur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Sur\",\n  \"direccion\": \"Av. Colón 567\",\n  \"ciudad\": \"Córdoba\",\n  \"telefono\": \"+54 351 411-2233\",\n  \"gerente\": \"Juan Pérez\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sucursales",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales"]
+            }
+          }
+        },
+        {
+          "name": "Crear Sucursal 4 - Oeste",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Oeste\",\n  \"direccion\": \"San Martín 890\",\n  \"ciudad\": \"Mendoza\",\n  \"telefono\": \"+54 261 433-5566\",\n  \"gerente\": \"Ana López\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sucursales",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales"]
+            }
+          }
+        },
+        {
+          "name": "Crear Sucursal 5 - Este",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Este\",\n  \"direccion\": \"Calle 7 N° 456\",\n  \"ciudad\": \"La Plata\",\n  \"telefono\": \"+54 221 444-7788\",\n  \"gerente\": \"Roberto Fernández\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sucursales",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales"]
+            }
+          }
+        },
+        {
+          "name": "Listar todas las Sucursales",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sucursales",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Sucursal por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sucursales/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Sucursal",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Sucursal Centro Actualizada\",\n  \"direccion\": \"Av. Corrientes 1234\",\n  \"ciudad\": \"Buenos Aires\",\n  \"telefono\": \"+54 11 4567-9999\",\n  \"gerente\": \"Carlos Rodríguez\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/sucursales/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Sucursal",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/sucursales/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["sucursales", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Productos",
+      "item": [
+        {
+          "name": "Crear Producto 1 - Manzana",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Manzana Roja\",\n  \"marca\": \"Genérica\",\n  \"categoria\": \"Frutas y Verduras\",\n  \"precio\": 1250.50,\n  \"stock\": 150,\n  \"descripcion\": \"Manzanas rojas frescas, precio por kilogramo.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          }
+        },
+        {
+          "name": "Crear Producto 2 - Pan",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Pan Lactal\",\n  \"marca\": \"Bimbo\",\n  \"categoria\": \"Panadería\",\n  \"precio\": 1890.00,\n  \"stock\": 45,\n  \"descripcion\": \"Pan de molde lactal, paquete de 500g.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          }
+        },
+        {
+          "name": "Crear Producto 3 - Detergente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Detergente en Polvo\",\n  \"marca\": \"Ariel\",\n  \"categoria\": \"Limpieza\",\n  \"precio\": 4500.75,\n  \"stock\": 80,\n  \"descripcion\": \"Detergente para ropa blanca y de color, bolsa de 3kg.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          }
+        },
+        {
+          "name": "Crear Producto 4 - Agua",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Agua Mineral Sin Gas\",\n  \"marca\": \"Villavicencio\",\n  \"categoria\": \"Bebidas\",\n  \"precio\": 950.00,\n  \"stock\": 200,\n  \"descripcion\": \"Agua mineral natural, botella de 1.5 litros.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          }
+        },
+        {
+          "name": "Crear Producto 5 - Papas Fritas",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Papas Fritas Clásicas\",\n  \"marca\": \"Lays\",\n  \"categoria\": \"Snacks\",\n  \"precio\": 1650.25,\n  \"stock\": 120,\n  \"descripcion\": \"Papas fritas crocantes sabor clásico, paquete de 150g.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          }
+        },
+        {
+          "name": "Listar todos los Productos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Producto por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Producto",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Manzana Roja Premium\",\n  \"marca\": \"Genérica\",\n  \"categoria\": \"Frutas y Verduras\",\n  \"precio\": 1500.00,\n  \"stock\": 150,\n  \"descripcion\": \"Manzanas rojas frescas premium, precio por kilogramo.\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/productos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Producto",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/productos/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["productos", "1"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ventas",
+      "item": [
+        {
+          "name": "Crear Venta 1 - Sucursal Centro",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-24\",\n  \"cantidad\": 3,\n  \"total\": 4090.50,\n  \"sucursal\": { \"id\": 1 },\n  \"productos\": [\n    { \"id\": 1 },\n    { \"id\": 2 },\n    { \"id\": 4 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ventas",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Venta 2 - Sucursal Norte",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-23\",\n  \"cantidad\": 2,\n  \"total\": 6390.75,\n  \"sucursal\": { \"id\": 2 },\n  \"productos\": [\n    { \"id\": 3 },\n    { \"id\": 5 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ventas",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Venta 3 - Sucursal Sur",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-22\",\n  \"cantidad\": 4,\n  \"total\": 8641.25,\n  \"sucursal\": { \"id\": 3 },\n  \"productos\": [\n    { \"id\": 1 },\n    { \"id\": 2 },\n    { \"id\": 4 },\n    { \"id\": 5 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ventas",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Venta 4 - Sucursal Oeste",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-21\",\n  \"cantidad\": 1,\n  \"total\": 4500.75,\n  \"sucursal\": { \"id\": 4 },\n  \"productos\": [\n    { \"id\": 3 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ventas",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas"]
+            }
+          }
+        },
+        {
+          "name": "Crear Venta 5 - Sucursal Este",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-20\",\n  \"cantidad\": 5,\n  \"total\": 10241.50,\n  \"sucursal\": { \"id\": 5 },\n  \"productos\": [\n    { \"id\": 1 },\n    { \"id\": 2 },\n    { \"id\": 3 },\n    { \"id\": 4 },\n    { \"id\": 5 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ventas",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas"]
+            }
+          }
+        },
+        {
+          "name": "Listar todas las Ventas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ventas",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas"]
+            }
+          }
+        },
+        {
+          "name": "Obtener Venta por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ventas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Actualizar Venta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fecha\": \"2026-12-24\",\n  \"cantidad\": 4,\n  \"total\": 5040.50,\n  \"sucursal\": { \"id\": 1 },\n  \"productos\": [\n    { \"id\": 1 },\n    { \"id\": 2 },\n    { \"id\": 4 },\n    { \"id\": 5 }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/ventas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas", "1"]
+            }
+          }
+        },
+        {
+          "name": "Eliminar Venta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/ventas/1",
+              "host": ["{{baseUrl}}"],
+              "path": ["ventas", "1"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
