@@ -4,7 +4,17 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="5d0955a4-6ad0-4c9b-a864-2278f4f6efc9" name="Changes" comment="" />
+    <list default="true" id="5d0955a4-6ad0-4c9b-a864-2278f4f6efc9" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/encodings.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/jarRepositories.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/jarRepositories.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Producto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Producto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Sucursal.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Sucursal.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Venta.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/ariel/cadena_supermercados/model/Venta.java" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -137,15 +147,15 @@
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration name="CadenaSupermercadosApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
-      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
-      <module name="cadena_supermercados" />
-      <option name="SPRING_BOOT_MAIN_CLASS" value="com.ariel.cadena_supermercados.CadenaSupermercadosApplication" />
+    <configuration default="true" type="Spring Boot" factoryName="Spring Boot">
       <method v="2">
         <option name="Make" enabled="true" />
       </method>
     </configuration>
-    <configuration default="true" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <configuration name="CadenaSupermercadosApplication" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot" nameIsGenerated="true">
+      <option name="FRAME_DEACTIVATION_UPDATE_POLICY" value="UpdateClassesAndResources" />
+      <module name="cadena_supermercados" />
+      <option name="SPRING_BOOT_MAIN_CLASS" value="com.ariel.cadena_supermercados.CadenaSupermercadosApplication" />
       <method v="2">
         <option name="Make" enabled="true" />
       </method>

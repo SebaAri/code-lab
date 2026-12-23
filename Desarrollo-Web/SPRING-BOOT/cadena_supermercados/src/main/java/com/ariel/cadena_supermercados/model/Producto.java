@@ -33,9 +33,9 @@ public class Producto {
 
     private String descripcion;
 
-    // ✅ Relación OneToMany bidireccional con Venta
+    // ✅ Relación ManyToMany bidireccional (lado inverso)
     @ManyToMany(mappedBy = "productos")
-    private List<Venta> ventas;
+    private List<Venta> ventas = new ArrayList<>();
 
     // Constructor vacío (requerido por JPA)
     public Producto() {
@@ -52,14 +52,5 @@ public class Producto {
         this.descripcion = descripcion;
     }
 
-    // ✅ Métodos helper para mantener la consistencia bidireccional
-    public void addVenta(Venta venta) {
-        ventas.add(venta);
-        venta.setProducto(this);
-    }
 
-    public void removeVenta(Venta venta) {
-        ventas.remove(venta);
-        venta.setProducto(null);
-    }
 }
