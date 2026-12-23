@@ -259,6 +259,47 @@ El proyecto incluye una colección de Postman con todos los endpoints configurad
 
 5\. Ejecutar las peticiones en orden: Sucursales → Productos → Ventas
 
+Cadena Supermercados API
+│
+├── 🏪 Sucursales (9 peticiones)
+│   ├── POST 1. Crear Sucursal Centro
+│   ├── POST 2. Crear Sucursal Norte
+│   ├── POST 3. Crear Sucursal Sur
+│   ├── POST 4. Crear Sucursal Oeste
+│   ├── POST 5. Crear Sucursal Este
+│   ├── GET  6. Listar todas las Sucursales
+│   ├── GET  7. Obtener Sucursal por ID
+│   ├── PUT  8. Actualizar Sucursal
+│   └── DELETE 9. Eliminar Sucursal
+│
+├── 🛍️ Productos (9 peticiones)
+│   ├── POST 1. Crear Manzana Roja
+│   ├── POST 2. Crear Pan Lactal
+│   ├── POST 3. Crear Detergente
+│   ├── POST 4. Crear Agua Mineral
+│   ├── POST 5. Crear Papas Fritas
+│   ├── GET  6. Listar todos los Productos
+│   ├── GET  7. Obtener Producto por ID
+│   ├── PUT  8. Actualizar Producto
+│   └── DELETE 9. Eliminar Producto
+│
+└── 🧾 Ventas (9 peticiones)
+    ├── POST 1. Crear Venta - Sucursal Centro
+    ├── POST 2. Crear Venta - Sucursal Norte
+    ├── POST 3. Crear Venta - Sucursal Sur
+    ├── POST 4. Crear Venta - Sucursal Oeste
+    ├── POST 5. Crear Venta - Sucursal Este
+    ├── GET  6. Listar todas las Ventas
+    ├── GET  7. Obtener Venta por ID
+    ├── PUT  8. Actualizar Venta
+    └── DELETE 9. Eliminar Venta
+
+## 🚀 Orden de ejecución recomendado
+Para evitar errores de claves foráneas, ejecutá en este orden:
+
+1️⃣  🏪 Sucursales → Ejecutá las 5 peticiones POST (crear las 5 sucursales)
+2️⃣  🛍️ Productos  → Ejecutá las 5 peticiones POST (crear los 5 productos)
+3️⃣  🧾 Ventas     → Ejecutá las 5 peticiones POST (crear las 5 ventas)
 
 
 \### Variable de entorno:
