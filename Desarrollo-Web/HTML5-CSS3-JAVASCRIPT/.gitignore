@@ -1,5 +1,5 @@
 # ============================
-# Dependencias y paquetes (por si usás npm / Sass)
+# Dependencias y paquetes ( npm / Sass)
 # ============================
 node_modules/
 npm-debug.log*
