@@ -1,29 +1,76 @@
 # =========================
-# C#
+# C# / .NET
 # =========================
 .vs/
 bin/
 obj/
+*.user
+*.suo
 
 # =========================
-# Java / NetBeans
+# Java / NetBeans / Ant
 # =========================
-build/
-nbproject/private/
+*.class
+*.ctxt
+.mtj.tmp/
+**/build/
+**/nbbuild/
+**/dist/
+**/nbdist/
+**/target/
+**/nbproject/private/
+**/nbproject/Makefile-*.mk
+**/nbproject/Package-*.bash
+hs_err_pid*
+replay_pid*
+
+# Empaquetados (mantiene librerías locales en lib/)
+*.jar
+*.war
+*.ear
+!**/lib/*.jar
 
 # =========================
-# VS Code
+# Front-End / Node / Sass
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.sass-cache/
+*.css.map
+*.js.map
+
+# =========================
+# Editores e IDEs
 # =========================
 .vscode/
+.idea/
+*.iml
 
 # =========================
-# Logs
+# Logs, temporales y entorno
 # =========================
 *.log
-*.log
+*.tmp
+*.bak
+*.sw?
+.env
+.env.local
 
 # =========================
-# Sass
+# Sistema operativo
 # =========================
-*.css.map
-/Mini-Projects/JAVA/PeluqueriaCanina/PeluqueriaCanina/dist/
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+.directory
