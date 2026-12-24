@@ -1,9 +1,3 @@
-
----
-
-## 💡 README general para la carpeta `Base-De-Datos`
-
-```
 # 🗄️ Base de Datos
 
 Colección de proyectos de bases de datos relacionales desarrollados durante la carrera.
@@ -28,4 +22,5 @@ Colección de proyectos de bases de datos relacionales desarrollados durante la 
 - Consola MySQL / psql
 
 ## 👤 Autor
-- **SebaAri**
+- **SebaAri** - Estudiante de Técnico Superior en Programación
+- Repositorio completo: [code-lab](https://github.com/SebaAri/code-lab)
