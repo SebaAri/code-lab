@@ -3,9 +3,7 @@
 
 ## 💡 README general para la carpeta `Base-De-Datos`
 
-También podrías crear un README en la carpeta raíz `Base-De-Datos/` que sirva como índice de todos tus proyectos SQL:
-
-```markdown
+```
 # 🗄️ Base de Datos
 
 Colección de proyectos de bases de datos relacionales desarrollados durante la carrera.
