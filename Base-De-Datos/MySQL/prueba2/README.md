@@ -28,5 +28,5 @@ sql
    SOURCE t_prueba.sql; 
    
 ## 👤 Autor
-- **SebaAri** - Estudiante de [Tu Carrera]
+- **SebaAri** - Estudiante de [Técnico Superior en Programación]
 - Repositorio completo: [code-lab](https://github.com/SebaAri/code-lab)
