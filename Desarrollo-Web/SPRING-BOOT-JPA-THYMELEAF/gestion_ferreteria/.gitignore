@@ -96,7 +96,7 @@ application-local.yml
 secrets/
 
 # ==============================
-# NODE (Por si usás frontend con npm)
+# NODE ( npm)
 # ==============================
 node_modules/
 npm-debug.log*
@@ -136,7 +136,7 @@ logs/
 spring.log
 
 # ==============================
-# SECRETOS (agregar al que ya tenés)
+# SECRETOS 
 # ==============================
 application-dev.properties
 application-dev.yml
