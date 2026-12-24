@@ -1,6 +1,3 @@
-## 📄 2. README para `MySQL/Empleados`
-
-```markdown
 # 👔 Base de Datos: Empleados
 
 ## 📌 Descripción
@@ -23,15 +20,16 @@ Base de datos relacional para la gestión de empleados de una empresa. Modela la
    CREATE DATABASE empleados;
    USE empleados;
 
+## 📊 Tablas principales
 
-3. Ejecutar los scripts en orden:
-
-sql
-
-   SOURCE create_tables_empl.sql;
-   SOURCE insert_data_empl.sql;
+| Tabla | Descripción |
+|-------|-------------|
+| `empleados` | Datos personales y laborales de cada empleado (nombre, legajo, fecha de ingreso, sueldo). |
+| `departamentos` | Áreas de la empresa (nombre, presupuesto, ubicación). |
+| `cargos` | Puestos disponibles con su nivel jerárquico y salario base. |
+| `historial_laboral` | Registro de cambios de puesto o departamento de cada empleado. |
 
 ## 👤 Autor
-- **SebaAri** - Estudiante de [Técnico Superior en Programación]
+
+- **SebaAri** - Estudiante de Técnico Superior en Programación
 - Repositorio completo: [code-lab](https://github.com/SebaAri/code-lab)
-   
