@@ -1,0 +1,70 @@
+# ============================
+# Archivos compilados de Java
+# ============================
+*.class
+*.log
+*.ctxt
+.mtj.tmp/
+
+# Empaquetados (JAR, WAR, EAR)
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Logs de errores de la JVM
+hs_err_pid*
+replay_pid*
+
+# ============================
+# NetBeans / Apache Ant
+# ============================
+**/nbproject/private/
+**/nbproject/Makefile-*.mk
+**/nbproject/Package-*.bash
+**/build/
+**/nbbuild/
+**/dist/
+**/nbdist/
+**/.nb-gradle/
+**/target/
+
+# Excepción: mantener librerías locales si las incluís en lib/
+!**/lib/*.jar
+
+# ============================
+# Otros IDEs (por si los usás)
+# ============================
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+
+# ============================
+# Sistema operativo
+# ============================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+.directory
+
+# ============================
+# Archivos temporales / locales
+# ============================
+*.tmp
+*.bak
+*.swp
+local.txt
