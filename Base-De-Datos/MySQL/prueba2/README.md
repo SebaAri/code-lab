@@ -1,6 +1,3 @@
-## 📄 3. README para `MySQL/prueba2`
-
-```markdown
 # 🧪 Base de Datos: prueba2
 
 ## 📌 Descripción
@@ -21,12 +18,13 @@ Base de datos de prueba para experimentar con estructuras de tablas y consultas 
    CREATE DATABASE prueba2;
    USE prueba2;
 
+   SOURCE t_prueba.sql;
+
 3. Ejecutar el script:
+   ```sql
+   SOURCE t_prueba.sql;
 
-sql
-
-   SOURCE t_prueba.sql; 
-   
 ## 👤 Autor
-- **SebaAri** - Estudiante de [Técnico Superior en Programación]
+
+- **SebaAri** - Estudiante de Técnico Superior en Programación
 - Repositorio completo: [code-lab](https://github.com/SebaAri/code-lab)
