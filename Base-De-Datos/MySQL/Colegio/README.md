@@ -31,7 +31,7 @@ sql
 4. Probar las consultas del archivo queries.sql
 
 ## 👤 Autor
-- **SebaAri** - Estudiante de [Técnico Superior en Programación]
+- **SebaAri** - Estudiante de Técnico Superior en Programación
 - Repositorio completo: [code-lab](https://github.com/SebaAri/code-lab)
 
 ---
