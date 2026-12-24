@@ -44,13 +44,17 @@ Página-De-Productos/
 ├── panaderia.html        # Categoría: Panadería
 ├── frutas.html           # Categoría: Frutas
 └── style.css             # Hoja de estilos del sitio
+```
+
+---
 
 ## 🚀 Cómo ejecutar el proyecto
 
 1. Clonar el repositorio:
 
    ```bash
-   git clone [https://github.com/SebaAri/code-lab.git](https://github.com/SebaAri/code-lab.git)
+   git clone https://github.com/SebaAri/code-lab.git
+   ```
 
 2. Acceder a la carpeta del proyecto:
 
