@@ -1,0 +1,51 @@
+# ============================
+# Dependencias y paquetes (por si usás npm / Sass)
+# ============================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Caché y compilaciones de Sass / herramientas front-end
+.sass-cache/
+*.css.map
+*.js.map
+dist/
+build/
+
+# ============================
+# Editores e IDEs
+# ============================
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ============================
+# Sistema operativo
+# ============================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+
+# Linux
+*~
+.directory
+
+# ============================
+# Archivos temporales y locales
+# ============================
+*.log
+*.tmp
+*.bak
+.env
+.env.local
