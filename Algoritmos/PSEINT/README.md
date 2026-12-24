@@ -69,5 +69,5 @@ Los diagramas de flujo fueron generados automáticamente con PSeInt y documentan
 > ⚠️ **Nota:** Algunos nombres de archivos muestran caracteres especiales (como `+¡`) debido a la codificación al subirlos a GitHub. Esto no afecta la ejecución en PSeInt.
 
 ## 👤 Autor
-- **SebaAri** - Estudiante de [Técnico Superior en Programación]
+- **SebaAri** - Estudiante de Técnico Superior en Programación
 - Repositorio completo: [code-lab](https://github.com/SebaAri/code-lab)
