@@ -46,12 +46,10 @@ logs/
 *.swp
 
 # --- Seguridad y Configuración Local ---
-# Descomenta estas líneas si tienes archivos con contraseñas reales
-# src/main/resources/META-INF/persistence.xml
-# src/main/resources/db.properties
-# *.env
+ src/main/resources/META-INF/persistence.xml
+ src/main/resources/db.properties
+ *.env
 
 # --- Datos de Pacientes (Mock/Reales) ---
-# Si tienes una carpeta donde se suben radiografías o archivos de pacientes
 uploads/
 patient_files/
