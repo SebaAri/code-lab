@@ -32,11 +32,10 @@ replay_pid*
 **/.nb-gradle/
 **/target/
 
-# Excepción: mantener librerías locales si las incluís en lib/
 !**/lib/*.jar
 
 # ============================
-# Otros IDEs (por si los usás)
+# Otros IDEs 
 # ============================
 .vscode/
 .idea/
