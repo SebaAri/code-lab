@@ -1,0 +1,128 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "API Herramientas",
+    "description": "API REST desarrollada en Spring Boot para la gestión del inventario de una ferretería.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "GET - Listar",
+      "item": [
+        {
+          "name": "Listar todas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/herramientas/traer",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["herramientas", "traer"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "GET - Buscar",
+      "item": [
+        {
+          "name": "Buscar por ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/herramientas/buscar/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["herramientas", "buscar", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "POST - Crear",
+      "item": [
+        {
+          "name": "Crear Herramienta",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Atornillador eléctrico\",\n  \"marca\": \"Makita\",\n  \"categoria\": \"Eléctrica\",\n  \"precio\": 55000.00,\n  \"cantidadDisponibleStock\": 25,\n  \"descripcion\": \"Atornillador a batería de 12V.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/herramientas/crear",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["herramientas", "crear"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "PUT - Actualizar",
+      "item": [
+        {
+          "name": "Actualizar Herramienta",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"id\": 1,\n  \"nombre\": \"Martillo de uña Pro\",\n  \"marca\": \"Stanley\",\n  \"categoria\": \"Golpe\",\n  \"precio\": 14500.00,\n  \"cantidadDisponibleStock\": 40,\n  \"descripcion\": \"Martillo de uña versión profesional 20 onzas.\"\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8080/herramientas/actualizar/1",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["herramientas", "actualizar", "1"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "DELETE - Borrar",
+      "item": [
+        {
+          "name": "Borrar Herramienta",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8080/herramientas/borrar/5",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "8080",
+              "path": ["herramientas", "borrar", "5"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}

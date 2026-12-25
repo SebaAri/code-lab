@@ -1,0 +1,18 @@
+$kind: http-request
+url: http://localhost:8080/api/herramientas
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nombre": "Martillo de uña 16oz",
+      "marca": "Stanley",
+      "categoria": "Manuales",
+      "precio": 15000.00,
+      "stock": 25,
+      "descripcion": "Martillo de acero forjado con mango antideslizante",
+      "proveedor": "Ferretería Central S.A."
+    }
+order: 1000
